@@ -635,7 +635,7 @@ The base object of a lexical reference is computed through the following steps:
 
 # <a name="6"/>6 Types
 
-![test](as3_specificationa.jpg)
+![test](ActionScript3/as3_specificationa.jpg)
 
 TODO
 
