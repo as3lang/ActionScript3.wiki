@@ -95,6 +95,9 @@ San Francisco, CA 94103
   * [7.1 Variable modifiers](#7.1)
   * [7.2 Variable types](#7.2)
 * [8 Functions](#8)
+  * [8.1 Function modifiers](#8.1)
+  * [8.2 Function signatures](#8.2)
+  * [8.3 Function objects](#8.3)
 * [9 Classes](#9)
 * [10 Interfaces](#10)
 * [11 Packages](#11)
@@ -923,7 +926,89 @@ If no type is specified, or if the wildcard annotation `*` is specified (as in `
 
 # <a name="8"/>8 Functions
 
-TODO
+A function is a callable object. In general, functions consist of a block of code, a set of traits, and a list of scopes. Instance methods are functions that also consist of a receiver object to which this references are bound.
+
+## <a name="8.1"/>8.1 Function modifiers
+
+When allowed by the context of the definition, the following attributes modify a function definition:
+
+  - Access control namespaces
+  - User defined namespaces
+  - `static`
+  - `final`
+  - `override`
+  - `native`
+
+Access control and visibility control namespaces specify the namespace part of the function name.
+
+The `static` attribute may only be used inside a class definition and causes the function to become a trait of the class object rather than the instance object.
+
+The `final` attribute may only be used on a non-static function definition inside a class. A function modified by `final` cannot be overridden.
+
+The `override` attribute may only be used on a non-static function definition inside a class. A function modified by `override` will override a method with the same name and signature as a non-final method of a base class.
+
+The `native` attribute may be used to indicate that the function is implemented in an implementation-defined way. The compiler should generate native stubs for functions that have this attribute.
+
+## <a name="8.2"/>8.2 Function signatures
+
+A function signature includes the number and types of its parameters and its result type. Like variable type annotations, the types of a function signature affect the implicit conversion of argument and return values when calling to and returning from a function. Function signatures are also used to match inherited methods to methods in a derived class.
+
+## <a name="8.3"/>8.3 Function objects
+
+Global and nested functions can be used as constructors in instantiation expressions, as shown in the following example:
+
+```ActionScrip3
+function A() { this.x = 10 }
+var o = new A
+trace(o.x)     // traces 10
+```
+
+Function objects have a property named `prototype` whose value is used to initialize the intrinsic delegate property of the objects it creates. The `prototype` property has a default value of a new instance of the class Object. Building on the previous example:
+
+```ActionScrip3
+function A() { this.x = 10 }
+function B() {}
+B.prototype = new A
+var o = new B
+trace(o.x)     // traces 10
+```
+
+The value of `o` is an instance of `B`, which delegates to an instance of `A`, which has a property named `x` with value of 10.
+
+Constructor methods inside of a class are also used to create objects. But, unlike constructor functions, constructor methods create objects with a set of fixed properties (traits) associated with its class and a delegate that is also an instance of its class.
+
+```ActionScrip3
+class A {
+    var x
+    function A() { this.x = 10 }
+}
+var o = new A
+trace(o.x)     // traces 10
+```
+
+There are some subtle differences between the preceding example and the one involving a function constructor:
+
+  - `x` is a fixed property of each instance of A rather than a dynamic property.
+  - `A.prototype` is an instance of A rather than an instance of Object.
+  - The expression `A(expr)` does not call the function `A` defined in class `A`. It results in an explicit conversion of the value of `expr` to the type `A`.
+
+Class methods are functions that are defined with the `static` attribute inside of a class definition. A class method cannot be used as a constructor and does not define the `this` reference. Class methods are in the scope of the class object in which they are defined.
+
+Instance methods are functions that are defined without the `static` attribute and inside a class definition. Instance methods are associated with an instance of the class in which they are defined. Instance methods can override or implement inherited class or interface methods and always have a value bound to `this`.
+
+The value of `this` in an instance method is the value of the instance the method belongs to. When an instance method is extracted from an object, a bound method is created to bind the value of `this` to that host object. Assignment of the bound method to a property of another object does not affect the binding of this. For example:
+
+```ActionScrip3
+class A {
+    var x
+    function A() { this.x = 10 }
+    function m() { trace(this.x) }
+}
+var a = new A()
+var o = { x : 20 }
+o.m = a.m
+o.m()   // traces 10
+```
 
 <br/>
 
