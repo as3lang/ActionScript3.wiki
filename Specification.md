@@ -80,6 +80,17 @@ San Francisco, CA 94103
       * [5.3.1.1 Unqualified object references](#5.3.1.1)
     * [5.3.2 Lexical references](#5.3.2)
 * [6 Types](#6)
+  * [6.1 Type operators](#6.1)
+    * [6.1.1 Operator is](#6.1.1)
+    * [6.1.2 Operator as](#6.1.2)
+  * [6.2 Type Conversions](#6.2)
+  * [6.3 Type annotations](#6.3)
+  * [6.4 Runtime versus compile time type](#6.4)
+  * [6.5 Untyped versus typed properties](#6.5)
+  * [6.6 Object types](#6.6)
+  * [6.7 Class types](#6.7)
+  * [6.8 Interface types](#6.8)
+  * [6.9 Strict dialect and static types](#6.9)
 * [7 Variables](#7)
 * [8 Functions](#8)
 * [9 Classes](#9)
@@ -635,9 +646,239 @@ The base object of a lexical reference is computed through the following steps:
 
 # <a name="6"/>6 Types
 
-![test](https://raw.githubusercontent.com/as3lang/ActionScript3/master/as3_specificationa.jpg)
+A type is a set of values. Expressions have known values at runtime, and properties have known types at compile time (as well as at runtime.) The various types of ActionScript 3.0 can be related graphically as a type lattice where the edges of the lattice indicate subset relationships.
 
-TODO
+The following diagram shows the relationships between the main built-in types of the language:
+
+![as3spec](https://raw.githubusercontent.com/as3lang/ActionScript3/master/as3_specificationa.jpg)
+
+There are three fundamental program visible types (Null, Object and void). What makes these types fundamental is that their union includes all possible values in the language. Null includes `null`, void includes `undefined`, and Object includes every other value. Null and void are different because they do not have object-like properties (such as `toString`, `valueOf`), and they both have values that represent a missing value.
+
+The type Null includes one value - the value that results of the primary expression `null`. The value `null` is used to represent the idea "no value" in the context of an Object typed reference.
+
+The type void includes one value - the value that is the initial value of the global property `undefined` and the result of the unary expression `void 0`. The value `undefined` is used to represent the idea "no property" or "no value" in the context of an untyped reference.
+
+While the need for two types that represent the idea of "no value" seems strange to programmers familiar with statically typed object-oriented languages, the distinction is useful in ActionScript 3.0 to represent the absence of a property or the absence of a value of an untyped property versus the absence of a typed property. Here is an example:
+
+```ActionScrip3
+dynamic class A {
+var x : String
+var y
+}
+var a : A = new A
+print(a.x)    // null
+print(a.y)    // undefined
+print(a.z)    // undefined
+a.y = 10
+a.z = 20
+print(a.y)    // 10
+print(a.z)    // 20
+```
+
+When dealing with dynamic instances, there is little difference between a property that doesn't exist and a property with no type and no value. But there is a difference between a property that has a type and one that doesn't. This is one of the reasons for the existence of both types Null and void.
+
+> **NOTE**  
+> In ECMA-262 edition 3, program visible values were instances of one of six unrelated types (Undefined, Null, Boolean, Number, String and Object). Conversions were provided to translate a value from one type to another. ActionScript 3.0 provides the same conversions between the primitive types (void/Undefined, Null, Boolean, String, Number, int and uint).
+
+## <a name="6.1"/>6.1 Type operators
+
+The language includes two type operators that enable programs to test and manipulate values in terms of a type. These type operators are `is` and `as`.
+
+### <a name="6.1.1"/>6.1.1 Operator is
+
+The is operator appears in expressions of the form:
+
+```ActionScrip3
+v is T
+```
+
+The is operator checks to see if the value on the left is a member of the type on the right. For user-defined types and most built-in types, `is` returns `true` if the value is an instance of a class that is or derives from the type on the right, otherwise it returns `false`. For built-in numeric types the result cannot be determined by the class of the value. The implementation must check the actual value to see if it is included in the value set of the type.
+
+The following table shows the results of using various values and types with the `is` operator:
+
+| Value     | String | Number | int   | uint  | Boolean | Object |
+|:----------|:-------|:-------|:------|:------|:--------|:-------|
+| {}        | false  | false  | false | false | false   | true   |
+| "string"  | true   | false  | false | false | false   | true   |
+| "10"      | true   | false  | false | false | false   | true   |
+| null      | false  | false  | false | false | false   | false  |
+| undefined | false  | false  | false | false | false   | false  |
+| true      | false  | false  | false | false | true    | true   |
+| false     | false  | false  | false | false | true    | true   |
+| 0         | false  | true   | true  | true  | false   | true   |
+| 1         | false  | true   | true  | true  | false   | true   |
+| -1        | false  | true   | true  | false | false   | true   |
+| 1.23      | false  | true   | false | false | false   | true   |
+| -1.23     | false  | true   | false | false | false   | true   |
+| NaN       | false  | true   | false | false | false   | true   |
+
+### <a name="6.1.2"/>6.1.2 Operator as
+
+The `as` operator appears in expressions of the form:
+
+```ActionScrip3
+v as T
+```
+
+The purpose of the `as` operator is to guarantee that a value is of certain type, and, if not, indicate so by returning the value `null`.
+
+It is common usage to assign the result of an as expression to a property with the same type in that expression. If the destination type does not include `null`, the assignment will convert `null` to the default value of that destination type (that is, `false` for as Boolean and `0` for as Number). This results in loss of information about whether the original value is included in that type. Programs that need to distinguish between when a value is the default value and an incompatible value must assign the result to a property of type Object, check for `null`, and then downcast to the ultimate destination type.
+
+The steps used to evaluate the `as` operator are:
+
+  - Let `v` be the value of the left operand
+  - Let `T` be the value of the right operand
+  - If `T` is not of type Type
+    - Throw a TypeError
+  - If `v` is of type `T`
+    - Return the value `v`
+  - Else
+    - Return the value `null`
+
+## <a name="6.2"/>6.2 Type Conversions
+
+A type conversion is the translation of a value to a value that is a member of a specific destination type. When the original value is a member of the destination type, the value is unchanged. We call this an identity conversion.
+
+Type conversions occur at runtime in various contexts:
+
+  - Assignment expressions, argument lists, and return statements
+  - The `as` operator
+  - Other operators
+
+The result of the conversion depends on the context of the expression that yields the value to be converted:
+
+|            |            |
+|:-----------|:-----------|
+| `var x : T = v` | Implicit conversion to `T` |
+| `var y : T = v as T` | `v` or `null` |
+| `var z : T = v + 10` | Conversion according to the rules of the operator |
+
+Implicit conversions occur when a value is assigned to a property, passed as an argument to a function, or returned from a function.
+
+When the destination type is a user-defined type `T`, an implicit conversion will succeed if the value is an instance of a class that is `T` or is derived from `T`. If an implicit conversion does not succeed, then a type error is thrown.
+
+When the destination type is a primitive type, the implicit conversion is described by the corresponding abstract procedure (such as `toString()` and `toNumber()`.) The following table shows some implicit conversion results:
+
+| Value     | String            | Number  | int     | uint    | Boolean | Object   |
+|:----------|:------------------|:--------|:--------|:--------|:--------|:---------|
+|           | ""                | 0       | 0       | 0       | false   |          |
+| {}        | "[object Object]" | NaN     | 0       | 0       | true    | {}       |
+| "string"  | "string"          | NaN     | 0       | 0       | true    | "string" |
+| "10"      | "10"              | 10      | 10      | 10      | true    | "10"     |
+| null      | Null              | 0       | 0       | 0       | false   | null     |
+| undefined | Null              | NaN     | 0       | 0       | false   | null     |
+| true      | "true"            | 1       | 1       | 1       | true    | true     |
+| false     | "false"           | 0       | 0       | 0       | false   | false    |
+| 0         | "0"               | 0       | 0       | 0       | false   | 0        |
+| 1         | "1"               | 1       | 1       | 1       | true    | 1        |
+| -1        | "-1"              | -1      | -1      | 2E+32-1 | true    | -1       |
+| 1.23      | "1.23"            | 1.23    | 1       | 1       | true    | 1.23     |
+| -1.23     | "-1.23"           | -1.23   | -1      | 2E+32-1 | true    | -1.23    |
+| NaN       | "NaN"             | NaN     | 0       | 0       | false   | NaN      |
+
+User-defined types do not have built-in conversion operators, so implicit and explicit conversions behave the same at runtime. Specifically, if a value is not a member of the destination type, then no conversion exists, implicit or explicit, and a runtime exception will result from a cast expression and the default value of the destination type (which is `null`) will be the result of an as expression.
+
+## <a name="6.3"/>6.3 Type annotations
+
+A type annotation can be used when declaring a variable, a function parameter, or a function return type to guarantee that the associated value will be a member of a specific data type. A type annotation is a suffix that takes the form of a colon character (`:`) followed by a data type. Examples of type annotations follow:
+
+```ActionScrip3
+var num:Number
+function foo(str:String) : Boolean {}
+```
+
+In the standard dialect, type mismatches are not reported at compile time. Rather, a runtime type conversion is attempted and an error is reported if the type conversion fails. For example, the following example not only compiles in the standard dialect, but also does not cause a runtime error:
+
+```ActionScrip3
+var num : Number = "1.23"
+trace(num is Number) // output: true
+```
+
+In the strict dialect, type mismatches are reported as compile-time errors. Accordingly, the previous example does not compile in strict mode because the string value "1.23" is not a member of the Number data type. In other words, a variable `v` that uses the following syntax will not compile unless `v` is a member of data type `T`:
+
+```ActionScrip3
+var v:T
+```
+
+## <a name="6.4"/>6.4 Runtime versus compile time type
+
+We sometimes refer to a class or interface that helps to define the structure of a value as the value's type. What we really mean is that value is a member of that class or interface type. This distinction is subtle but important. Since a value might belong to any number of unrelated types, to say that it is of a particular type is misleading.
+
+In dynamically typed languages, expressions don't have types; they have values whose types may change each time the expression is evaluated.
+
+Statically typed languages make the important simplification of associating a type with every expression, even if it is a very general one, when it is compiled. In this way, the suitability of an expression can be checked against its use before it is ever actually run. The cost of this added reliability is the loss of flexibility that comes from not having to think about the types of values.
+
+```ActionScrip3
+function f( o : Object ) {
+           var x : Number
+           x = o           // Allowed in the standard dialect
+       }
+       f(10)                  // No problem, x gets set to 10
+```
+
+Other places where the differences between dynamic and static type checking can be seen are property access, and method invocation.
+
+```ActionScrip3
+function f( o : Object ) {
+           o.g()
+           return o.x
+       }
+```
+
+Whereas in a static type system, the binding for a method call or property read would need to be known at compile-time, the standard dialect always defers that checking until runtime.
+
+The strict dialect has a hybrid type system. Normally, static type rules are used to check the compatibility of an expression with its destination type, but there are a few special cases. For example, when an expression on the right-hand side of an assignment expression consists of a reference to a property with no type, name lookup is deferred to runtime. When an object reference has a base object that is an instance of a dynamic class, the reference is checked at runtime. These dynamic typing features are useful when strict dialect programs are interoperating with dynamic features such as XML objects.
+
+## <a name="6.5"/>6.5 Untyped versus typed properties
+
+A property without a type annotation or with the wildcard annotation `*` (as in `var x : *`) is said to be untyped. Writing to an untyped property will always succeed since an untyped property can hold any value. Expressions that read from an untyped property are said to be untyped expressions. Assignment from an untyped expression may or may not succeed at runtime depending on whether its value can be implicitly converted to the destination type. Nevertheless, in the strict dialect, assignments from untyped expressions are always type-checked at runtime, as in the standard dialect.
+
+Use untyped properties when you want to store the result of an untyped expression or `undefined` as one of the values, or when you want to defer type checking to runtime.
+
+## <a name="6.6"/>6.6 Object types
+
+All program-visible types other than void and Null derive from type Object. This means that all values (except `undefined` and `null`) have properties that can be accessed by object references without the need to be wrapped in an object as they were in ECMA-262 edition 3.
+
+## <a name="6.7"/>6.7 Class types
+
+A class refers to a type or a value depending on its use.
+
+```ActionScrip3
+class A 
+{
+    static var x
+    var y
+    prototype var z
+}
+var a : A  // A means type A
+a = new A  // A means value A
+```
+
+![as3spec](https://raw.githubusercontent.com/as3lang/ActionScript3/master/as3_specificationa3.jpg)
+
+The value is a class object that has the form shown in the drawing above. The class object is CA. When used as a type, it evaluates to its instance traits (TA). When used in a new expression, the class serves as a factory object with a special method that creates a new instance (OA), which contains an internal delegate property pointing to the class object's prototype (P) and an internal traits property pointing to the class object's instance traits (TA).
+
+## <a name="6.8"/>6.8 Interface types
+
+An interface name can only be used where a type is expected:
+
+```ActionScrip3
+interface I{}
+var x : I        // I means type I
+x = new I        // Error, I is not a value
+```
+
+## <a name="6.9"/>6.9 Strict dialect and static types
+
+In the strict dialect, both expressions and properties have types. To be used to compute the value of a property, the expression must have a static type that is compatible with the type of the property. One way to think about static types of expressions and values is that the static type is a conservative approximation of the set of values that will result from that expression.
+
+There are three special cases where static type rules are ignored, possibly allowing runtime errors to occur:
+
+  - Coercions from an untyped expression to any type
+  - Coercions from any type to type Boolean
+  - Coercions between different numeric types
+
+An explicit cast to a user-defined type is only useful in the strict dialect. This is because the effect of an explicit cast is to defer type checking until runtime, which is already the case in the standard dialect. This is not necessarily the case for built-in types that have special conversion behavior.
 
 <br/>
 
