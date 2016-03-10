@@ -99,6 +99,31 @@ San Francisco, CA 94103
   * [8.2 Function signatures](#8.2)
   * [8.3 Function objects](#8.3)
 * [9 Classes](#9)
+  * [9.1 Class modifiers](#9.1)
+  * [9.2 Class objects](#9.2)
+    * [9.2.1 Prototypes](#9.2.1)
+    * [9.2.2 Traits](#9.2.2)
+    * [9.2.3 Methods](#9.2.3)
+    * [9.2.4 Slots](#9.2.4)
+    * [9.2.5 Instances](#9.2.5)
+    * [9.2.6 Inheritance](#9.2.6)
+    * [9.2.7 Scopes](#9.2.7)
+  * [9.3 Class property attributes](#9.3)
+    * [9.3.1 Static attribute](#9.3.1)
+    * [9.3.2 Prototype attribute](#9.3.2)
+    * [9.3.3 Access control namespace attributes](#9.3.3)
+    * [9.3.4 User-defined namespace attributes](#9.3.4)
+  * [9.4 Class body](#9.4)
+  * [9.5 Class variables](#9.5)
+    * [9.5.1 Static variables](#9.5.1)
+    * [9.5.2 Instance variables](#9.5.2)
+  * [9.6 Class methods](#9.6)
+    * [9.6.1 Constructor methods](#9.6.1)
+    * [9.6.2 Static methods](#9.6.2)
+    * [9.6.3 Instance methods](#9.6.3)
+    * [9.6.4 Accessor methods](#9.6.4)
+    * [9.6.5 Inheriting instance methods](#9.6.5)
+    * [9.6.6 Bound methods](#9.6.6)
 * [10 Interfaces](#10)
 * [11 Packages](#11)
 * [12 Namespaces](#12)
@@ -996,7 +1021,7 @@ Class methods are functions that are defined with the `static` attribute inside 
 
 Instance methods are functions that are defined without the `static` attribute and inside a class definition. Instance methods are associated with an instance of the class in which they are defined. Instance methods can override or implement inherited class or interface methods and always have a value bound to `this`.
 
-The value of `this` in an instance method is the value of the instance the method belongs to. When an instance method is extracted from an object, a bound method is created to bind the value of `this` to that host object. Assignment of the bound method to a property of another object does not affect the binding of this. For example:
+The value of `this` in an instance method is the value of the instance the method belongs to. When an instance method is extracted from an object, a bound method is created to bind the value of `this` to that host object. Assignment of the bound method to a property of another object does not affect the binding of `this`. For example:
 
 ```ActionScrip3
 class A {
@@ -1015,6 +1040,31 @@ o.m()   // traces 10
 # <a name="9"/>9 Classes
 
 TODO
+## <a name="9.1"/>9.1 Class modifiers
+## <a name="9.2"/>9.2 Class objects
+### <a name="9.2.1"/>9.2.1 Prototypes
+### <a name="9.2.2"/>9.2.2 Traits
+### <a name="9.2.3"/>9.2.3 Methods
+### <a name="9.2.4"/>9.2.4 Slots
+### <a name="9.2.5"/>9.2.5 Instances
+### <a name="9.2.6"/>9.2.6 Inheritance
+### <a name="9.2.7"/>9.2.7 Scopes
+## <a name="9.3"/>9.3 Class property attributes
+### <a name="9.3.1"/>9.3.1 Static attribute
+### <a name="9.3.2"/>9.3.2 Prototype attribute
+### <a name="9.3.3"/>9.3.3 Access control namespace attributes
+### <a name="9.3.4"/>9.3.4 User-defined namespace attributes
+## <a name="9.4"/>9.4 Class body
+## <a name="9.5"/>9.5 Class variables
+### <a name="9.5.1"/>9.5.1 Static variables
+### <a name="9.5.2"/>9.5.2 Instance variables
+## <a name="9.6"/>9.6 Class methods
+### <a name="9.6.1"/>9.6.1 Constructor methods
+### <a name="9.6.2"/>9.6.2 Static methods
+### <a name="9.6.3"/>9.6.3 Instance methods
+### <a name="9.6.4"/>9.6.4 Accessor methods
+### <a name="9.6.5"/>9.6.5 Inheriting instance methods
+### <a name="9.6.6"/>9.6.6 Bound methods
 
 <br/>
 
