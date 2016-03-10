@@ -54,6 +54,24 @@ San Francisco, CA 94103
     * [3.4.1 Type errors](#3.4.1)
     * [3.4.2 Strict errors](#3.4.2)
 * [4 Definitions](#4)
+  * [4.1 Bound method](#4.1)
+  * [4.2 Class](#4.2)
+  * [4.3 Class method](#4.3)
+  * [4.4 Class variable](#4.4)
+  * [4.5 Delegate](#4.5)
+  * [4.6 Final](#4.6)
+  * [4.7 Function](#4.7)
+  * [4.8 Function Closure](#4.8)
+  * [4.9 Instance](#4.9)
+  * [4.10 Instance method](#4.10)
+  * [4.11 Instance variable](#4.11)
+  * [4.12 Method](#4.12)
+  * [4.13 Object](#4.13)
+  * [4.14 Property](#4.14)
+  * [4.15 Prototype](#4.15)
+  * [4.16 Sealed](#4.16)
+  * [4.17 Slots](#4.17)
+  * [4.18 Trait](#4.18)
 * [5 Names](#5)
 * [6 Types](#6)
 * [7 Variables](#7)
@@ -379,7 +397,95 @@ Verification errors of strict mode fall into these categories:
 
 # <a name="4"/>4 Definitions
 
-TODO
+This section defines terms used elsewhere in this specification.
+
+## <a name="4.1"/>4.1 Bound method
+
+A bound method is a method that is extracted from the instance to which it is attached. This typically occurs when a method is passed as an argument to a function. Such a method is bound to the original instance in that the `this` reference continues to refer to that instance.
+
+## <a name="4.2"/>4.2 Class
+
+Every class definition is represented by a special class object that stores information about the class. Among the constituents of the class object are two traits objects and a prototype object. One traits object stores information about the static properties of the class. The other traits object stores information about the instance properties of the class and serves as the primary mechanism for class inheritance. The prototype object is a special object that can be used to share state among all instances of a class.
+
+## <a name="4.3"/>4.3 Class method
+
+A class method, also called a static method, is a method that is attached to an entire class, rather than to an instance of a class. Class methods, unlike instance methods, can only be accessed through the class, and cannot be accessed through a class instance.
+
+## <a name="4.4"/>4.4 Class variable
+
+A class variable, also called a static variable, is a variable that is attached to a class object rather than to an instance of the class. Class variables, unlike instance variables, can only be accessed through the class, and cannot be accessed through a class instance.
+
+## <a name="4.5"/>4.5 Delegate
+
+Delegates are objects that can substitute for other objects during property name lookup. Every object has a delegate, which is either of the same type as that object or of type Object. An instance of a class is an example of an object that has a delegate of the same type. Class instances all share the same delegate &mdash; the defining class's prototype object. A class's prototype object is a special instance of that class that provides a mechanism for sharing state across all instances of a class.
+
+At runtime, when a property is not found on a class instance, the delegate, which is the class prototype object, is checked for that property. If the prototype object does not contain the property, the process continues with the prototype object's delegate. A prototype object is an example of an object that has a delegate of type Object. All class prototype objects share the same delegate &mdash; a special static property of the Object class named `Object.prototype`.
+
+## <a name="4.6"/>4.6 Final
+
+A class declared as final cannot be extended. A method declared as final cannot be overridden.
+
+## <a name="4.7"/>4.7 Function
+
+A function is a callable object. A function can be either a function closure or a method, depending on how the function is defined.
+
+## <a name="4.8"/>4.8 Function Closure
+
+A function closure is a function that is neither attached to another object nor defined as part of a class. Function closures are first-class objects that can be treated as a collection of properties or as callable objects. Contrast function closures with methods, which are functions that are attached to an object or an instance of a class.
+
+## <a name="4.9"/>4.9 Instance
+
+An instance is an object that is created using a class definition.
+
+## <a name="4.10"/>4.10 Instance method
+
+An instance method is a method defined without the `static` attribute. Instance methods attach to a class instance instead of to the class as a whole.
+
+## <a name="4.11"/>4.11 Instance variable
+
+An instance variable is a variable defined without the `static` attribute. Instance variables attach to a class instance instead of to the class as a whole.
+
+## <a name="4.12"/>4.12 Method
+
+A method is a function that is attached to an object or an instance of a class. Contrast with function closures, which are functions not attached to an object or an instance of a class.
+
+## <a name="4.13"/>4.13 Object
+
+Every value visible in a program is an object. An object is a collection of properties.
+
+## <a name="4.14"/>4.14 Property
+
+A property associates a name with a value or method. A method can be either a get or set accessor or an ordinary method. Fixed properties cannot be redefined or deleted. Dynamic properties are created at runtime and can be redefined and deleted. Internally, fixed properties are expressed as traits. Dynamic properties are expressed as a map between names and values.
+
+## <a name="4.15"/>4.15 Prototype
+
+A prototype object is a special class instance that is stored internally by a class object. It is an object that becomes the implicit delegate shared by all instances of a particular class or function. A class prototype is an instance of that class, while the prototype's delegate is an instance of Object.
+
+## <a name="4.16"/>4.16 Sealed
+
+An object is sealed if properties cannot be added to it at runtime. By default, class definitions create sealed class instances. To define a class that creates instances that are not sealed, use the `dynamic` attribute when declaring the class.
+
+## <a name="4.17"/>4.17 Slots
+
+A slot is a location inside an instance used to store the value of a variable property. A slot is allocated for each variable declaration.
+
+## <a name="4.18"/>4.18 Trait
+
+A trait is a fixed property shared by all instances of the same type. The collection of traits defines the invariants of the object's type. For this reason, use the traits object to describe the type of an object. Traits are declared in the definition of the class used to create an object.
+
+```ActionScript3
+class A 
+{
+    var x
+    function m() { }
+    function get y() { return 10 }
+    function set y(v) { }
+}
+```
+
+Each member of this class definition causes a trait to be added to the traits object for instances of `A`. When an instance is created by class `A`, the resulting object has the properties `x`, `m`, and `y`, implemented by traits for var `x`, function `m`, function `get y` and function `set y`.
+
+Traits express the type of an instance. All traits are copied down to the derived traits objects. All traits must be implemented. Interface members are abstract and so their traits must be implemented in any class that inherits them.
 
 <br/>
 
