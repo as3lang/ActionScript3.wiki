@@ -92,6 +92,8 @@ San Francisco, CA 94103
   * [6.8 Interface types](#6.8)
   * [6.9 Strict dialect and static types](#6.9)
 * [7 Variables](#7)
+  * [7.1 Variable modifiers](#7.1)
+  * [7.2 Variable types](#7.2)
 * [8 Functions](#8)
 * [9 Classes](#9)
 * [10 Interfaces](#10)
@@ -883,7 +885,39 @@ An explicit cast to a user-defined type is only useful in the strict dialect. Th
 
 # <a name="7"/>7 Variables
 
-TODO
+A variable defines a slot with a name and a type.
+
+A variable declared with the `const `rather than the `var` keyword, is read-only outside of the variable's intializer if it is not an instance variable and outside of the instance constructor if it is an instance variable. It is a verifier error to assign to a `const` variable outside of its writable region.
+
+Variables exist in the following objects:
+
+  - Global object, inside and outside of a package
+  - Class objects
+  - Instance objects
+  - Activation objects
+
+## <a name="7.1"/>7.1 Variable modifiers
+
+When allowed by the context of the definition, the following attributes modify a variable definition.
+
+  - Access control namespaces
+  - User defined namespaces
+  - `static`
+  - `prototype`
+
+Access control and visibility control namespaces specify the namespace part of the variables name.
+
+The `static` attribute may only be used inside a class definition and causes the variable to become a trait of the class object rather than the instance object.
+
+The `prototype` attribute may only be used inside a class definition and causes the variable to be added to the class's prototype object and a get and set accessor to be added to the instance traits of the class. The purpose of the accessor methods is to simulate the behavior of accessing prototype properties in ECMA-262 edition 3.
+
+## <a name="7.2"/>7.2 Variable types
+
+All variables can have a type. A type annotation on a variable definition limits the set of values that can be stored in that variable. A type annotation must be a compile-time constant expression that evaluates to a class or interface value. The actual value used to represent the type of the variable is the instance traits of the referenced class or interface.
+
+When a value is assigned to a variable, an implicit conversion to the variable's type is performed on the value. A type error occurs if there is no implicit conversion of that value to the variable's type. In the strict dialect, such errors are verification errors; in the standard dialect, type errors are runtime errors.
+
+If no type is specified, or if the wildcard annotation `*` is specified (as in `var x : *`), the variable is said to be untyped.
 
 <br/>
 
