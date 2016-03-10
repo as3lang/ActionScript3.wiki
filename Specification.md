@@ -46,6 +46,13 @@ San Francisco, CA 94103
   * [2.3 Controlling the visibility of names](#2.3)
   * [2.4 Choosing between reliability and flexibility](#2.4)
 * [3 Phases and dialect interpretation](#3)
+  * [3.1 Parsing](#3.1)
+  * [3.2 Verifying](#3.2)
+    * [3.2.1 Compile time constant expressions](#3.2.1)
+  * [3.3 Evaluating](#3.3)
+  * [3.4 Strict verification](#3.4)
+    * [3.4.1 Type errors](#3.4.1)
+    * [3.4.2 Strict errors](#3.4.2)
 * [4 Definitions](#4)
 * [5 Names](#5)
 * [6 Types](#6)
@@ -296,7 +303,77 @@ Therefore, edition 4 allows developers to trade flexibility and compatibility fo
 
 # <a name="3"/>3 Phases and dialect interpretation
 
-TODO
+There are three phases of execution: parsing, verification and evaluation. Invalid programs will terminate during one of these three phases, before the program runs to completion.
+
+There are two dialects of the language described by this specification, one a subset of the other. These languages differ only in that one has additional verification rules. The more permissive language is called the standard dialect, and the more restrictive language is called the strict dialect.
+
+## <a name="3.1"/>3.1 Parsing
+
+The parsing phase translates the source code of a program into an internal format suitable for verification. The syntax rules of the language are described using grammar productions throughout this specification.
+
+## <a name="3.2"/>3.2 Verifying
+
+The verification phase ensures that the program obeys the static semantics of the language. In the standard dialect, verification may be done anytime before a construct is first evaluated. In the strict dialect, verification must happen before any part of the program is evaluated.
+
+The differences in the verification rules of the standard dialect and the strict dialect mean that some programs that would verify in the standard language will not verify in the strict language. However, all programs that verify in the strict language will verify and run with the same behavior in the standard language.
+
+### <a name="3.2.1"/>3.2.1 Compile time constant expressions
+
+A compile time constant expression is an expression whose value can be determined at compile time (during verification), before any part of the program has been executed. Compile time constant expressions consist of the following sub-expressions:
+
+  - Literals such as null, Number, Boolean and String literals
+  - References to properties whose values are compile-time constants
+  - Operators whose results can be computed at compile time
+
+Expressions in certain contexts are required to be compile time constant expressions:
+
+  - Type annotations
+  - Inheritance clauses references
+  - Attributes
+  - Pragma arguments (for example, use namespace ns2)
+
+Of these, inheritance clause references and attributes must not have forward references.
+
+## <a name="3.3"/>3.3 Evaluating
+
+The evaluation phase takes the parsed, verified program and evaluates it to produce side effects in its host environment and a final value. The semantics of evaluation are the same for both dialects of the language.
+
+## <a name="3.4"/>3.4 Strict verification
+
+The goal of strict mode is reliability of new programs. The strict language is a subset of the standard language and has three kinds of constraints:
+
+  - Expressions have static types and type errors are verification errors
+  - Common programming errors are caught by additional verification rules
+  - Verification errors are reported ahead-of-time
+
+### <a name="3.4.1"/>3.4.1 Type errors
+
+Here is an example of a program that is valid in the standard dialect but not valid in the strict dialect:
+
+```ActionScript3
+class A {}
+class B extends A {}
+var a : A = new B
+var b : B = a        // type error, static type of 'a' is A,
+                     // which is incompatible with B
+```
+
+In the standard dialect this program has no error, since type errors are runtime errors and the runtime value of a is an instance of B, which is clearly a member of the type B.
+
+### <a name="3.4.2"/>3.4.2 Strict errors
+
+The strict dialect adds various semantic errors to catch common programming mistakes that are allowed in the standard dialect for the sake of compatibility and flexibility.
+
+Verification errors of strict mode fall into these categories:
+
+  - Function call signature matching
+  - Duplicate definition conflicts
+  - Unbound references
+  - Dynamic addition of properties on sealed objects
+  - Writing to const variables
+  - Deleting fixed properties
+  - Comparison expressions with incompatible types
+  - Unfound packages
 
 <br/>
 
