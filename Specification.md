@@ -73,6 +73,12 @@ San Francisco, CA 94103
   * [4.17 Slots](#4.17)
   * [4.18 Trait](#4.18)
 * [5 Names](#5)
+  * [5.1 Definition names](#5.1)
+  * [5.2 Reference names](#5.2)
+  * [5.3 Name lookup](#5.3)
+    * [5.3.1 Object references](#5.3.1)
+      * [5.3.1.1 Unqualified object references](#5.3.1.1)
+    * [5.3.2 Lexical references](#5.3.2)
 * [6 Types](#6)
 * [7 Variables](#7)
 * [8 Functions](#8)
@@ -491,7 +497,139 @@ Traits express the type of an instance. All traits are copied down to the derive
 
 # <a name="5"/>5 Names
 
-TODO
+A name consists of a string and a namespace. Names are introduced into a particular scope by a definition. Those definitions are referred to by names that result from expressions.
+
+The qualified forms result in a single name consisting of the given qualifier and identifier. The unqualified forms result in a set of names consisting of strings qualified by the open namespaces.
+
+The visibility of an identifier is controlled by the set of open namespaces. The set of open namespaces includes all of the implicitly opened namespaces and the namespaces opened by the user. The implicitly opened namespaces are as follows:
+
+  - Public namespace
+  - Internal namespace for the current package
+  - Private namespace for the current class
+  - Protected namespaces for the current class
+
+The namespaces opened by the user are controlled by the use namespace directives that are in scope. For example:
+
+```ActionScript3
+namespace mx = "http://macromedia.com/mx"
+use namespace(mx)
+o.m()
+```
+
+In this example, the reference to `o.m()` will involve the names qualified by the namespace `mx` as well as the implicitly opened namespaces: `public`, `internal`, etc.
+
+The terms namespace and qualifier are used interchangeably when talking about qualified names.
+
+## <a name="5.1"/>5.1 Definition names
+
+A name introduced by a definition might get its qualifier from one of various sources:
+
+  - Top-level definitions in a package have the package name as their qualifier
+  - Top-level definitions outside of a package are placed into an anonymous namespace that is unique to the source code file that contains the definitions, which means that such definitions are visible only within that file.
+  - Interface members have the interface name as their qualifier
+  - Dynamic property names have the public namespace as their qualifier
+  - Definitions inside a class have the internal namespace of the current package as their qualifier, unless a namespace attribute is specified
+  - A definition with a namespace attribute has its corresponding namespace as its qualifier
+  - A definition with an access control attribute has the implicitly defined namespace for that access specifier as its qualifier
+
+It is an error to introduce a name with an identifier that has already been defined in an open namespace in the same scope, but with a different qualifier.
+
+## <a name="5.2"/>5.2 Reference names
+
+Reference names result from various forms of expressions. The two main distinctions in these forms are whether the name is qualified or unqualified, and whether the identifier is a literal identifier or an expression.
+
+The following table shows the kinds of references that include qualified and unqualified, literal and expression names.
+
+|              | Literal | Expression |
+|:-------------|:--------|:-----------|
+| Unqualified  | `o.id, id` | `o[expr]` |
+| Qualified    | `o.q::id`, `q::id` | `o.q::[expr]`, `q::[expr]` |
+
+  - A qualified or unqualified literal identifier is equivalent to the dynamic form with its expression operand replaced by a string literal representing the literal identifier
+  - An unqualified expression reference results in multiple names (called a multiname), one for every open namespace combined with the string value of the expression `expr`
+  - A qualified expression reference results in a qualified name that consists of the value of the qualifier `q` combined with the string value of the expression `expr`
+
+## <a name="5.3"/>5.3 Name lookup
+
+An expression involving a name results in an internal reference value used by certain operators to perform actions. To describe name lookup, we distinguish between two types of references: those that include a base object (object references), and those that do not (lexical references.)
+
+Looking up a reference involves determining its ultimate qualified name (in the case of unqualified references) and its base object.
+
+### <a name="5.3.1"/>5.3.1 Object references
+
+Object references result from expressions involving the dot or bracket operators. They may be qualified or unqualified. The following table shows various forms of object references.
+
+|             | Literal   | Expression |
+|:------------|:----------|:-----------|
+| Unqualified | `o.id`	  | `o[expr]`  |
+| Qualified   | `o.q::id` | `o.q::[expr]` |
+
+We use the expression form of references to describe the name lookup semantics. However, every literal name can be rewritten as an expression name through the following steps:
+
+  - If the expression is an unqualified literal name, then replace the dot operation `o.id` with a bracket operations of the form `o['id']`
+  - Otherwise, the expression is a qualified literal name, so replace the operand of the dot operation with the dot operation `o.q::['id']`
+
+#### <a name="5.3.1.1"/>5.3.1.1 Unqualified object references
+
+The unqualified expression `o[expr]` is a reference to a property of the value of the expression `o` that has a name that matches one of the names of the set of names (multiname) composed in the following way:
+
+  - Let `id` be the string value of the expression `expr`
+  - Let `m` be an empty set of names
+  - For each namespace `q` in the set of open namespaces:
+    - Let `n` be a name with the qualifier `q` and the identifier `id`
+    - Add `n` to the set of names `m`
+  - Return `m`
+
+The single name of a multiname reference `r` is determined by the following steps:
+
+  - Let `t` be the least derived type of `x` that contains at least one of the names in the multiname set `m` of the reference `r`
+  - Let `m'` be the intersection of the set of names `m` and the property names in `t`
+  - Let `n` be the set of names in the most derived type of `x` and in `m'`
+  - If `n` is empty, return the name in `m` that is qualified by the `public` namespace
+  - If `n` contains one name, then return that name
+  - Report an ambiguous reference error
+
+The base object of this reference is the value of the expression `o`.
+
+#### Qualified object references
+
+```ActionScript3
+o.q::[expr]
+```
+
+This is a reference to a property inside the value of `o` that matches a single name. Because the qualifier is explicit, the qualified name is straightforward to compute:
+
+  - Let `ns` be the value of the expression `q`
+  - Let `id` be the string value of the expression `expr`
+  - Return the qualified name consisting of the namespace `ns` and the identifier `id`
+
+The base object of this reference is the value of the expression `o`.
+
+### <a name="5.3.2"/>5.3.2 Lexical references
+
+```ActionScript3
+q::[expr]
+q::id
+id
+```
+
+Lexical references result from expressions involving a name but no base object. Whether a lexical reference is qualified or unqualified, with a literal identifier or expression, it results in a search of the scope chain of the lexical environment until either a match is found or the last scope is searched.
+
+The scope chain might include the following kinds of scopes:
+
+  - Code inside a `with` statement will have a `with` frame as the inner most scope on the scope chain.
+  - Code inside a function definition will have an activation object on its scope chain.
+  - Code inside an instance method will have the instance `this` object on its scope chain.
+  - Code inside of a class definition, including in instance and static methods, will have the class objects of its base classes and the current class on the scope chain. The inner most class object corresponds to the most derived class, and the outermost class object corresponds to the Object class.
+  - Code everywhere has the global object as the outer most object on its scope chain.
+
+The base object of a lexical reference is computed through the following steps:
+
+  - Let `s` be the list of scopes enclosing the reference being evaluated.
+  - Let `n` be the qualified name or set of qualified names that result from the operation described in section [5.3.1.1 Unqualified object references](#5.3.1.1).
+  - Search the scopes in `s` starting from the innermost scope and continuing outwards until a scope is found that contains a property that matches `n`, or all scopes have been searched.
+  - If a match is found, return the scope that contains the matching property.
+  - Report a property not found error.
 
 <br/>
 
