@@ -761,7 +761,6 @@ When the destination type is a primitive type, the implicit conversion is descri
 
 | Value     | String            | Number  | int     | uint    | Boolean | Object   |
 |:----------|:------------------|:--------|:--------|:--------|:--------|:---------|
-|           | ""                | 0       | 0       | 0       | false   |          |
 | {}        | "[object Object]" | NaN     | 0       | 0       | true    | {}       |
 | "string"  | "string"          | NaN     | 0       | 0       | true    | "string" |
 | "10"      | "10"              | 10      | 10      | 10      | true    | "10"     |
