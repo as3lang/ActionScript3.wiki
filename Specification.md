@@ -123,6 +123,8 @@ San Francisco, CA 94103
     * [9.6.3 Instance methods](#9.6.3)
     * [9.6.4 Accessor methods](#9.6.4)
     * [9.6.5 Inheriting instance methods](#9.6.5)
+      * [9.6.5.1 Overriding instance methods](#9.6.5.1)
+      * [9.6.5.2 Implementing interface methods](#9.6.5.2)
     * [9.6.6 Bound methods](#9.6.6)
 * [10 Interfaces](#10)
 * [11 Packages](#11)
@@ -1039,32 +1041,395 @@ o.m()   // traces 10
 
 # <a name="9"/>9 Classes
 
-TODO
+A class is a type, a constructor of objects of that type, and a singleton object for sharing state and behavior. It is used as a constructor to create like instances. It is used as a type to constrain the value of properties. It is used as a singleton object to contain shared properties.
+
+Classes are introduced with class definitions. A class definition can directly extend one other class definition and implement multiple interface definitions. The language does not support the concept of abstract classes and so a class must implement every interface method it inherits.
+
 ## <a name="9.1"/>9.1 Class modifiers
+
+Class definitions may be modified by these attributes
+
+|          |                 |
+|:---------|:----------------|
+| dynamic  | Allow properties to be added to instances at runtime |
+| final    | Must not be extended by another class |
+| internal | Visible to references inside the current package (default) |
+| public   | Visible to references everywhere |
+
+The default modifiers for a class definition are internal, non-dynamic, and non-final.
+
 ## <a name="9.2"/>9.2 Class objects
+
+Class objects have the basic structure shown in the following illustration:
+
+![as3spec](https://raw.githubusercontent.com/as3lang/ActionScript3/master/as3_specificationa4.jpg)
+
+The illustration shows the shape of the class object that results from the following simple class definition:
+
+```ActionScrip3
+class A {}
+```
+
 ### <a name="9.2.1"/>9.2.1 Prototypes
+
+Every object has a prototype object that is used to match references at runtime. This prototype is called the delegate of the object. Delegation is a simple way to add shared properties to a group of related objects at runtime.
+
+Prototype objects are always instances of the dynamic class Object and therefore can always be extended by the addition of dynamic properties. Unlike with function closures that have a prototype property that is a variable and can be reset to another object, classes have a prototype that is read-only and so always point to the same object.
+
 ### <a name="9.2.2"/>9.2.2 Traits
+
+Properties of a class definition are represented as traits of the class object and its instances. Think of a trait as a fixed property that is shared by all instances of a type. Class objects (CA) are special in that they are a single instance with an internal type with a corresponding set of traits (TCA). The internal type of a class object describes the static properties of the class definition. The instance traits (TA) are shared by all instances created by the class object. They correspond to the instance properties of the class definition.
+
+```ActionScrip3
+class A 
+{
+    static var x
+    var y
+}
+```
+
+In this example, the definition for x contributes a trait to the class traits (TCA), and the definition of y contributes a trait to the instance traits (TA).
+
 ### <a name="9.2.3"/>9.2.3 Methods
+
+Each function definition inside a class definition results in a method inside the resulting class object or its instances. Two special methods are implicitly defined for each class: a class initializer; and an instance initializer. Code outside a function definition gets placed in the class initializer, which is called when the class object is created. Instance variable initializers are placed in the instance initializer method, which is called when an instance of the class is created and before the user-defined constructor is executed.
+
 ### <a name="9.2.4"/>9.2.4 Slots
+
+Traits introduced by variable definitions describe a property that holds a value unique to each instance. Therefore, each object has a fixed array of slots that store those values, one for each variable trait. This is true of class objects as well as instance objects.
+
 ### <a name="9.2.5"/>9.2.5 Instances
+
+All instances (OA) created by a class object (CA) will be given a traits (TA) and delegate (PA) object, as represented in this drawing
+
+![as3spec](https://raw.githubusercontent.com/as3lang/ActionScript3/master/as3_specificationa2.jpg)
+
 ### <a name="9.2.6"/>9.2.6 Inheritance
+
+Each class inherits the instance traits of its base class. These traits are effectively copied down to the instance traits of the derived class. Classes that don't declare an explicit base class inherit the built-in Object class.
+
+A class may also inherit the instance traits of one or more interfaces. Interface traits are abstract and so must be implemented by any class that inherits them.
+
+Unlike static properties in other object-oriented languages, such as Java, static properties in ActionScript are not inherited, but they are in scope in the static and instance methods of the derived class.
+
 ### <a name="9.2.7"/>9.2.7 Scopes
+
+Static properties are in scope of bodies of static and instance methods of the same class. Instance properties are in scope of the bodies of the instance methods. Instance properties shadow static properties with the same name. Static properties of base classes are in scope of static and instance methods of a class.
+
+```ActionScrip3
+class A 
+{ 
+    static var ax
+}
+class B extends A 
+{ 
+    static var bx 
+}
+class C extends B 
+{
+    static var cx  
+    var ix  
+    function m() 
+    {
+        var mx
+        gx = 10
+        ax = 20
+        bx = 30
+        cx = 40
+        mx = 50
+    }
+}
+var gx
+o = new C
+o.m()
+```
+
+Scopes:
+
+{ mx } - activation scope
+
+{ ix } - instance scope
+
+{ cx } - static scope C
+
+{ bx } - static scope B
+
+{ ax } - static scope A
+
+{ gx } - global scope
+
 ## <a name="9.3"/>9.3 Class property attributes
+
+Class properties may be modified by the following attributes
+
+|                     |                       |
+|:--------------------|:----------------------|
+| static              | Defines a property of the class object |
+| private             | Visible to references inside the current class |
+| internal (default)  | Visible to references inside the current package |
+| protected           | Visible to references inside instances of the current class and derived classes |
+| public              | Visible to references everywhere |
+| AttributeExpression | Namespace value is the qualifier for the name of the definition |
+
+It is a syntax error to use any other attribute on a class property, unless otherwise specified in the section describing the specific type of property.
+
 ### <a name="9.3.1"/>9.3.1 Static attribute
+
+The static attribute means the current definition defines a property of the class object.
+
 ### <a name="9.3.2"/>9.3.2 Prototype attribute
+
+The prototype attribute was not implemented in ActionScript 3.0.
+
 ### <a name="9.3.3"/>9.3.3 Access control namespace attributes
+
+Each access control attribute (private, internal, protected, and public) refers to a namespace value with a unique, private namespace name. Access control is provided by the fact that code outside of the attribute's access domain has no way to refer to that namespace value.
+
 ### <a name="9.3.4"/>9.3.4 User-defined namespace attributes
+
+The value of an attribute expression that evaluates to a compile-time constant namespace is used as the qualifier of the definition's name.
+
+```ActionScrip3
+namespace ns
+class A 
+{
+    ns var x
+}
+```
+
+In the preceding example, the name of the definition of `x` is qualified by the namespace `ns`. Note the following rules:
+
+  - Only one namespace attribute may be used per definition.
+  - Namespace attributes may not be used with an access control attribute.
+
 ## <a name="9.4"/>9.4 Class body
+
+A class body may contain variable definitions, namespace definitions, function definitions, and statements:
+
+```ActionScrip3
+class A
+{
+    static var x
+    static function f() {}
+    var y
+    function g() {}
+    trace("class loaded")
+}
+```
+
+  - Definitions result in class or instance traits depending on whether the static attribute occurs in their definition.
+  - Statements and initializers of static variables are added to the static initializer method of the class. The static initializer is called once, when the class is defined at runtime. The static initializer can be used to initialize variables of the class object and to invoke methods that are external to the current class.
+  - Initializers of instance variables are added to the instance initializer method.
+  - The scope chain of methods contained by the class body includes the class object, the base class objects (from most derived the least derived), and the global object.
+
+Note that it is not an error to define a class and instance property with the same name, as in the following example:
+
+```ActionScrip3
+class A {
+    static var x
+    var x
+}
+```
+
+It is also not an error to define a class property with the same name as a visible class property in a base class:
+
+```ActionScrip3
+class A {
+    static var x
+}
+class B extends A {
+    static var x
+}
+```
+
 ## <a name="9.5"/>9.5 Class variables
+
+Class variables are defined using the `var` or `const` keywords.
+
+```ActionScrip3
+class A
+{
+    var x
+    const k = 10
+}
+```
+
+The meaning of `var` and `const` follow from the general meaning described in the sections [7 Variables](#7) and [1.4 Variables](#1.4).
+
+|       |       |
+|:------|:------|
+| var   | May be written to multiple times |
+| const | May be written to only once |
+
+`const` variable properties can be written to only once. The compiler uses a specific data flow analysis to determine if a const variable has been written to at the point of an assignment to that variable. Informally, the effect of this algorithm can be seen in the following error cases:
+
+  - It is an error to assign to a const instance or static variable in a statement that is outside of the instance or static initializer, respectively.
+  - It is an error to assign to a const variable more than once in a sequence of statements with no control flow branches.
+  - It is an error to assign to a const variable in more than one parallel control flow branch if the branch conditions are not compile-time constant expressions, or if the value of those branch conditions allow for one or more of those branches to be executed more than once.
+
+The default value of a class or instance variable is the value of `undefined` coerced to the type of the variable.
+
 ### <a name="9.5.1"/>9.5.1 Static variables
+
+Variables declared with the `static` attribute add a slot trait to the class traits and a slot to the class object. Because there is only one class object per class, there is also only one slot per static variable. Static variables, like static methods, are not inherited, but are accessible from within the body of the class definition and through an explicit reference to the defining class's name. Static variables are in scope for all static and instance methods of the defining class and classes that inherit the defining class.
+
+Static const variables must either have an initializer or be definitely unassigned before being set in the static initializer method.
+
+> **NOTE**  
+> Unlike in Java and C#, static variables are not inherited by derived classes and so cannot be referenced through derived class objects.
+
 ### <a name="9.5.2"/>9.5.2 Instance variables
+
+Variables declared without the `static` attribute add a slot trait to the instance traits of the class and a slot to each instance of the class. Instance variables are always final and must not be overridden or hidden by a derived class.
+
+As with all class properties, the default qualifier for the variable is the `internal` namespace. Other qualifiers can be specified by other namespace attributes. Both instance and class variables are implicitly final. Any attempt to hide or override one in a derived class will result in a verification error.
+
 ## <a name="9.6"/>9.6 Class methods
+
+A method is a function associated with a specific object. Unlike a function closure, a method is not a value and cannot be used apart from the instance to which it is bound. The value of this inside a method is always the base object used to refer to the method, and always has the type of the class that implements the method, or subclasses of that class.
+
 ### <a name="9.6.1"/>9.6.1 Constructor methods
+
+A function declared with the same identifier as the class it is defined in adds a constructor method to the class object. The constructor is called when a new instance of that class is created. A constructor may refer to the instance variables of the class that defines it.
+
+```ActionScrip3
+class A 
+{
+    function A() {}
+}
+```
+
+A constructor is `public` by default and may be defined with the `public` namespace or with no namespace attribute. If no constructor is defined by a class definition, a default constructor is defined implicitly. No more than one constructor can be defined for a class.
+
+If the body of a constructor contains a SuperStatement, that statement must occur before the first reference to `this` or `super`, and before any `return` or `throw` statement. If a call to the `super` constructor is not explicit, one will be inserted before the first statement in the constructor body. Note the following errors:
+
+  - It is a syntax error to call the super constructor more than once.
+  - It is a syntax error to specify a return statement with an expression.
+  - It is a syntax error to specify a result type of a constructor.
+
+> **NOTE**   
+> That there is no way to directly call the constructor of an indirect base class is intentional because it might lead to brittle or insecure programs.
+
 ### <a name="9.6.2"/>9.6.2 Static methods
+
+Functions declared with the `static` attribute add a method trait to the class object traits. Static variables are in scope of a static method.
+
+It is an error for the `this` or `super` expression to appear in the body of a static method.
+
+> NOTE**  
+> Unlike in Java and C#, static variables are not inherited by derived classes and so cannot be referenced through derived class objects.
+
 ### <a name="9.6.3"/>9.6.3 Instance methods
+
+Functions declared without the `static` attribute add a method trait to the instance traits of a class object. Static and instance variables are in scope of an instance method. The value of `this` inside an instance method is the instance the method is bound to.
+
+```ActionScrip3
+class A 
+{
+    function m() { return this }
+}
+var a = new A
+trace(a==a.m())   // trace true, this is the object 'm' is called on
+```
+
+In addition to the attributes defined for all class properties, the following attributes may be used on instance methods
+
+|          |                       |
+|:---------|:----------------------|
+| final    | May not be overridden |
+| override | Must override an inherited method |
+
+The `override` attribute helps to avoid unintentional overriding of base class methods. It is a verifier error to use the `override` attribute on a function definition that does not override an inherited method. It is a verifier error to override an inherited method that is declared `final`. It is an error to define a method without the override attribute if the name matches the name of an inherited method.
+
+The `prototype` attribute allows the addition of a fixed property to the prototype object, but not to the instance. Instance methods defined with the prototype attribute have function values that are compatible with ECMA-262 edition 3 prototype functions.
+
+```ActionScrip3
+class A 
+{
+    prototype var f = function() { return this }
+}
+var a = new A
+dynamic class B {}
+var b = new B
+b.f = a.f
+b.f()   // traces "[object B]"
+```
+
+The instance of `B` becomes the value of `this`.
+
 ### <a name="9.6.4"/>9.6.4 Accessor methods
+
+A method defined with the `get` or `set` keyword adds a get or set method trait to the instance or static traits of the defining class object. Accessor methods are called when the name of the accessor is used in a reference that reads or writes the value of that name.
+
+```ActionScrip3
+class A 
+{
+    private var _x
+    function get x() { return _x }
+    function set x(v) { _x = v }
+}
+var a  = new A
+a.x = 10       // calls set accessor of A
+trace(a.x)     // traces 10, calls get accessor of A
+```
+
+Accessor methods are very similar in definition to regular methods. The differences are expressed by the following error conditions:
+
+  - Get methods must specify no parameters.
+  - Set methods must specify just one parameter.
+  - Get methods must return a value.
+  - Set methods have a result type `void` by default.
+  - Set methods must not specify a result type other than `void`.
+  - Get methods must not specify the result type `void`.
+  - If both a get and set method is defined with the same name, the parameter type of the set method and the result type of the get method must match.
+
+> **NOTE**  
+> Accessors may only be defined at the top level of a class. They must not be nested inside another method or defined outside of a class.
+
 ### <a name="9.6.5"/>9.6.5 Inheriting instance methods
+
+Instance methods are inherited by copying their instance traits down to the instance traits of the derived class.
+
+#### <a name="9.6.5.1"/>9.6.5.1 Overriding instance methods
+
+Methods inherited from a class may be overridden in the derived class if the overriding method is given the override attribute and if its name, number and type of parameters, and return type match exactly. It is an error to attempt to override a method with a method that has the same name, but does not have the same number of parameters or parameters of different types or different return type.
+
+#### <a name="9.6.5.2"/>9.6.5.2 Implementing interface methods
+
+Methods inherited from an interface must be implemented by a method with a name and signature that matches the inherited method. Interface methods are implemented by an instance method declared with the `public` attribute.
+
+A method that has the `public` attribute implements all inherited interface methods with a matching identifier.
+
+```ActionScrip3
+interface I 
+{
+    function m()
+}
+interface J 
+{
+    function m()
+}
+class A implements I,J
+{
+    public function m() { trace("A.m") }
+}
+```
+
+In this example, the definition of `m` in class `A` satisfies both interfaces `I` and `J`.
+
 ### <a name="9.6.6"/>9.6.6 Bound methods
+
+Although a method is not a value by itself, it can be converted to a first class value called a bound method, through extraction. A bound method maintains the binding between a method and its instance. The user-visible type of a bound method is `Function`.
+
+```ActionScrip3
+class A 
+{
+    function m() { return this }
+}
+var a  = new A
+var mc : Function = a.m     // create a bound method from m and a
+trace(a==mc())   // trace true, mc remembers its this
+```
 
 <br/>
 
