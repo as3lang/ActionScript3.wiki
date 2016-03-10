@@ -31,6 +31,15 @@ San Francisco, CA 94103
 ## Table of Contents
 
 * [1 Tutorial introduction](#1)
+  * [1.1 Hello world](#1.1)
+  * [1.2 Expressions](#1.2)
+  * [1.3 Statements](#1.3)
+  * [1.4 Variables](#1.4)
+  * [1.5 Functions](#1.5)
+  * [1.6 Classes](#1.6)
+  * [1.7 Interfaces](#1.7)
+  * [1.8 Packages](#1.8)
+  * [1.9 Namespaces](#1.9)
 * [2 Design perspective](#2)
 * [3 Phases and dialect interpretation](#3)
 * [4 Definitions](#4)
@@ -57,7 +66,193 @@ San Francisco, CA 94103
 
 # <a name="1"/>1 Tutorial introduction
 
-TODO
+An ActionScript program consists of zero or more package definitions followed by zero or more directives, which includes non-package definitions and statements. Statements inside and outside of package definitions are evaluated in order, independent of their nesting inside a package.
+
+## <a name="1.1"/>1.1 Hello world
+
+The following sections show various ways to implement simple programs such as the familiar 'hello, world' program in ActionScript 3.0:
+
+```ActionScript3
+trace("hello, world");
+```
+
+This is a single expression statement that calls a function named `trace()` with the argument that is a literal string `"hello, world"`. An expression statement does nothing but execute an expression.
+
+## <a name="1.2"/>1.2 Expressions
+
+Here are some examples of expressions:
+
+```ActionScript3
+x = 1 + 2
+x = y()
+x = y..z
+x = o.ns::id
+```
+
+Expressions evaluate to values:
+
+  - `1+2` evaluates to `3`.
+  - `y()` evaluates to the result of calling the function `y` with no arguments.
+  - `y..z` evaluates to the set of all properties identified by `z` in the value of `y` and the descendants of `y`. The descendants accessor operator `(..)` is part of the ActionScript 3.0 implementation of ECMAScript for XML (E4X).
+  - `o.ns::id` evaluates to the value of the property `ns::id` of the value of `o`, where `o` represents an object, `ns` represents a namespace, and `id` represents an identifier.
+
+
+## <a name="1.3"/>1.3 Statements
+
+Statements are executed in the order that they appear in a block. Some statements change control flow by abrupt completion, such as `break` and `continue`, or by iteration, such as `while` and `do`. An example of a statement follows:
+
+```ActionScript3
+for (var i:int = 0; i < 5; i++) {
+    trace(i);
+}
+```
+
+## <a name="1.4"/>1.4 Variables
+
+Variables define properties whose values can change at runtime. They can be defined with either the `var` keyword or the `const` keyword. A variable that is defined with the `var` keyword may be assigned by any code that can access it. A variable that is defined with the `const` keyword may only be set by its initializer, or its class's instance constructor if it is an instance variable. An example of variables follows:
+
+```ActionScript3
+var x = 10
+const PI = 3.1415
+```
+
+## <a name="1.5"/>1.5 Functions
+
+Functions define properties whose values can be called. An example of a function follows:
+
+```ActionScript3
+function hello() {
+    trace("hello, world")
+}
+hello()
+```
+
+Depending on where a function is defined, it results in a property whose value is a function closure or a method. A function closure is a first class object that can be treated as a collection of properties or a callable object. A method is tightly bound to the object that it is associated with. The `this` reference of a function is bound to the base object of the call expression, or the global object if none is specified.
+
+```ActionScript3
+function hello() {
+    trace("hello, world")
+    trace(this) // this refers to global object
+}
+hello()
+```
+
+A method is a function that is tightly bound to an object. A method can be extracted from its instance, but, unlike function closures, the value of `this` always refers to the instance it is extracted from.
+
+## <a name="1.6"/>1.6 Classes
+
+A class is an object that can be used as a constructor of instances that share the same type and properties. An example of a class follows:
+
+```ActionScript3
+class Greeter {
+    var saying = "hello, world"
+    function hello() { 
+        trace(saying)
+    }
+}
+var greeter : Greeter = new Greeter
+greeter.hello()
+```
+
+Class definitions are used to define the fixed properties of a class object. Property definitions that are marked with the `static` attribute become properties of the class object, and those that are not become properties of instances of the class.
+
+Class and instance properties are either methods or slots. A method is defined by a function definition inside a class definition. A method has a definition (called a method trait) that is shared among all instances of the same type. Unlike an ordinary function object, a method is tightly bound to the object it is associated with. Whenever and however it gets invoked, the meaning of the expression `this` is always the same. In fact, methods can be extracted from their instance and treated as first class objects (called bound methods), much like function objects can be. There is one important difference between a function closure and a bound method. With a bound method, the `this` reference is bound into the object so that whenever it is invoked the original `this` reference is used. With a function closure, `this` is generic and refers to any object the function happens to be associated with when it is invoked.
+
+Slots are defined by variable definitions inside a class definition. An instance variable has a definition (called a slot trait) that is shared among all instances of the same type, but a unique location in each object.
+
+## <a name="1.7"/>1.7 Interfaces
+
+An interface defines a contract between an instance and code that uses that instance. When a class implements an interface, it guarantees that it will provide the methods declared in that interface. An implementing method must be declared `public`, in which case it will implement all unimplemented interface methods with the same identifier. An example of an interface follows:
+
+```ActionScript3
+interface Greetings {
+    function hello()
+    function goodmorning()
+}
+
+class Greeter implements Greetings {
+    public function hello() { 
+        trace("hello, world")
+    }
+    public function goodmorning() { 
+        trace("goodmorning, world")
+    }
+}
+var greeter : Greetings = new Greeter()
+greeter.hello()
+```
+
+## <a name="1.8"/>1.8 Packages
+
+Packages in ActionScript are very similar to packages in Java and namespaces in C# and C++. Packages are useful for organizing frameworks (or toolkits, or APIs) into sets of related definitions: classes, namespaces, interfaces, functions, and variables.
+
+Client code can import all or parts of a package to access the functionality it provides without cluttering its global namespace with unneeded names. In the following example, the `import` directive makes the class `Greeter` visible to the global code that contains the import directive.
+
+```ActionScript3
+package actors {
+    public class Greeter {
+        public function hello() { 
+            trace("hello, world")
+        }
+    }
+}
+import actors.Greeter
+var greeter : Greeter = new Greeter
+greeter.hello()
+```
+
+## <a name="1.9"/>1.9 Namespaces
+
+Namespaces are useful for controlling the visibility of a set of properties independent of the major structure of the program. Packages, classes and interfaces, along with their implicitly defined access control namespaces, allow authors to control the visibility of names in parallel with the organization of those packages, classes and interfaces. But it is sometimes necessary to control the names independent of the lexical structure of a program. Examples of this include the following:
+
+  - Making the public interface of a set of classes look different to different client modules
+  - Evolving a class over time without changing the behavior of existing programs
+  - Providing privileged access to a limited set of clients
+
+Use packages to give or gain access to a set of features. Use namespaces to give or gain access to a particular facet, version, or privilege independent of the structure of a program. An example that uses namespaces follows:
+
+```ActionScript3
+// ActionScript file: actors/English.as
+package actors{
+    public namespace English = "http://www.adobe.com/2007/Examples/English";
+}
+
+// ActionScript file: actors/French.as
+package actors {
+    public namespace French = "http://www.adobe.com/2007/Examples/French";
+}
+
+// ActionScript file: actors/BilingualGreeter.as
+package actors {
+    public class BilingualGreeter {
+        English function hello():void { 
+            trace("hello, world");
+        }
+        French function hello():void { 
+            trace("bonjour, le monde");
+        }
+    }
+}
+
+// ActionScript file: Test.as
+package {
+    import flash.display.Sprite;
+   
+    public class Test extends Sprite
+    {
+        public function Test()
+        {
+        }
+    }
+}
+
+import actors.*;
+var greeter : BilingualGreeter = new BilingualGreeter();
+use namespace English;    // Make all identifiers in the English namespace
+                          // visible
+greeter.hello();          // Invoke the English version
+greeter.French::hello();  // Invoke the French version
+```
 
 <br/>
 
@@ -195,4 +390,3 @@ TODO
 TODO
 
 <br/>
-
