@@ -41,6 +41,10 @@ San Francisco, CA 94103
   * [1.8 Packages](#1.8)
   * [1.9 Namespaces](#1.9)
 * [2 Design perspective](#2)
+  * [2.1 Compatibility with existing programs](#2.1)
+  * [2.2 Compatibility with existing object models](#2.2)
+  * [2.3 Controlling the visibility of names](#2.3)
+  * [2.4 Choosing between reliability and flexibility](#2.4)
 * [3 Phases and dialect interpretation](#3)
 * [4 Definitions](#4)
 * [5 Names](#5)
@@ -258,7 +262,35 @@ greeter.French::hello();  // Invoke the French version
 
 # <a name="2"/>2 Design perspective
 
-TODO
+It is sometimes difficult to understand design decisions without understanding the perspective of the designers. Here are the major viewpoints that have grounded the design changes introduced in ActionScript 3.0 and ECMA-262 edition 4.
+
+## <a name="2.1"/>2.1 Compatibility with existing programs
+
+ECMAScript was originally designed for and used by consumers of host object models. Because ECMAScript is one of the most widely used programming languages, it is important that existing ECMAScript-compliant programs continue to work in systems that are updated to support the new definition of the language.
+
+Therefore, programs written for ECMA-262 edition 3, compact profile, or ECMAScript for XML (ECMA-357 edition 2, also known as E4X) must continue to behave the same way in both ActionScript 3.0 and ECMA-262 edition 4.
+
+## <a name="2.2"/>2.2 Compatibility with existing object models
+
+Through 10 years of use, ECMAScript has come under great pressure to become a language for creating object models. This is a natural consequence of the need for application and tool developers to extend and override the functionality of the built-in objects provided by host environments. A few examples of this include HTML, Flash, Acrobat, and VoiceXML.
+
+These embeddings contain host objects with behaviors that can only be approximated with the features of ECMA-262 edition 3, and as such are implemented in a way that is inefficient and fragile.
+
+Therefore, one of the mandates of edition 4 is to make it possible to create object models, such as the ECMA-262 edition 3 built-ins, HTML DOM and ActionScript API, in a way that not only makes it natural to give these object models behavior like the existing object models, but that also makes them robust and efficient.
+
+## <a name="2.3"/>2.3 Controlling the visibility of names
+
+It is a well-known problem that naming conflicts arise when independently created libraries are used by a single application. It is also common that the meaning of a name must be different for different uses of a single component.
+
+Therefore, edition 4 strives to minimize the occurrence of naming conflicts when independently created libraries are used by a single application and make it possible to resolve those conflicts when they do occur. Furthermore, edition 4 strives to make it possible for users to select the meaning of names between versions and uses.
+
+## <a name="2.4"/>2.4 Choosing between reliability and flexibility
+
+Whereas the original purpose of ECMAScript was to provide a scripting language for automating web pages and other hosted applications where lenient runtime behavior is preferred and scripts are small enough that performance is often not a concern, libraries written in ECMAScript can be very large and complex, and be constrained by aggressive performance requirements. These libraries are often created ahead of time using IDEs and stand-alone compilers. In this case, developers are willing to give up some flexibility to be guaranteed that certain kinds of errors will not occur at runtime, and that their code will run as efficiently as possible.
+
+Also, it is desirable when targeting low-powered platforms to minimize the amount of processing that must occur to execute programs on the client.
+
+Therefore, edition 4 allows developers to trade flexibility and compatibility for reliability and efficiency by choosing a well-defined subset of ECMAScript that can be compiled ahead-of-time for more aggressive compile-time semantic analysis and optimization.
 
 <br/>
 
