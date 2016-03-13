@@ -140,6 +140,14 @@ San Francisco, CA 94103
     * [11.3.1 Single name aliases](#11.3.1)
   * [11.4 Unnamed package](#11.4)
 * [12 Namespaces](#12)
+  * [12.1 Namespace values](#12.1)
+  * [12.2 Namespaces as attributes](#12.2)
+  * [12.3 Namespaces as qualifiers](#12.3)
+  * [12.4 Open namespaces](#12.4)
+  * [12.5 Namespace examples](#12.5)
+    * [12.5.1 Access control](#12.5.1)
+    * [12.5.2 Version control](#12.5.2)
+    * [12.5.3 Vocabulary control](#12.5.3)
 * [13 Lexical Structure](#13)
 * [14 Expressions](#14)
 * [15 Statements](#15)
@@ -1756,7 +1764,182 @@ The unnamed package is implicitly imported by all other packages and global code
 
 # <a name="12"/>12 Namespaces
 
-TODO
+Namespaces are used to qualify names. ECMAScript for XML (E4X) introduced the idea of explicitly qualifying names to reference properties of an XML object. XML namespaces allow markup with various meanings, but potentially conflicting names, to be intermixed in a single use. Packages in ActionScript 3.0 provide such a capability. XML namespaces also allow names to be individually qualified to create sub-vocabularies relating to concerns secondary to the main purpose of the markup. Namespaces in ActionScript 3.0 provide this capability, that is, controlling the visibility of names independent of the structure of the program. This is useful for giving trusted code special access privileges and for distinguishing the meaning of a name between versions and uses.
+
+## <a name="12.1"/>12.1 Namespace values
+
+Namespace definitions introduce a constant fixed property of type `Namespace` into the defining scope. The property is initialized to an implicit or explicit value. Regardless of how it is initialized, a namespace value consists of a namespace name used for equality comparison.
+
+The following example shows the definition of several namespaces:
+
+```ActionScrip3
+namespace N1
+namespace N2 = N1
+namespace N3 = 'http://www.ecma-international.org/namespace'
+```
+
+`N1` is given an anonymous namespace name. `N2` is an alias of `N1`. `N3` is given a namespace with the namespace name of 'http://www.ecma-international.org/namespace'. When created by a namespace definition, the prefix of a namespace is initialized to the value undefined.
+
+The set of attributes that may be used on a namespace definition is the same as the set that can be used on a variable definition.
+
+## <a name="12.2"/>12.2 Namespaces as attributes
+
+When used as an attribute of a definition, a namespace specifies the namespace qualifier of that definition's name:
+
+```ActionScrip3
+namespace N1
+namespace N2
+N1 var x : int = 10
+N2 var x : String = "hello"
+```
+
+Here, two distinct variables are defined &mdash; one with the qualified name `N1::x` and the other with the qualified name `N2::x`. Referencing code can refer to one or the other of these names by explicitly qualifying references to `x` or by adding one or the other namespace to the set of open namespaces.
+
+It is an error to use a user-defined namespace as an attribute except in the top-level of a class definition.
+
+## <a name="12.3"/>12.3 Namespaces as qualifiers
+
+References to a name qualified by a namespace can be explicitly qualified by that namespace:
+
+```ActionScrip3
+namespace N1
+namespace N2
+N1 var x : int = 10
+N2 var x : String = "hello"
+
+trace(N1::x)
+```
+
+In this case, the qualification is necessary because an unqualified reference to `x` would not match any visible definition of `x`, and would therefore result in a runtime exception.
+
+## <a name="12.4"/>12.4 Open namespaces
+
+The set of open namespaces determines the visibility of unqualified references. If the qualifier of a name is not in the set of open namespaces, it will not be visible to an unqualified reference. Namespaces are added to the list of open namespaces by the `use namespace` directive. Building on the previous example, the namespace `N1` is added to the set of open namespaces:
+
+```ActionScrip3
+namespace N1
+namespace N2
+N1 var x : int = 10
+N2 var x : String = "hello"
+use namespace N1
+trace(x)  // trace 10
+```
+
+The unqualified reference to `x` matches any name that has the identifier `x` and is qualified by one of the open namespaces, in this case `N1::x`.
+
+It is a runtime error for more than one name to match an unqualified reference.
+
+The set of open namespaces includes any namespace that is explicitly used in that block or an outer nested block, as well as the public, internal, protected, and private namespaces that are implicitly open in various contexts.
+
+Bindings of explicitly used namespaces are preferred over names in the public namespace. This allows a public name to be given an open user-defined namespace without making unqualified references ambiguous:
+
+```ActionScrip3
+namespace N1
+N1 var x : int = 10
+public var x : String = "hello"
+use namespace N1
+trace(x)  // okay, matches N1::x, even though public::x is also visible
+```
+
+## <a name="12.5"/>12.5 Namespace examples
+
+### <a name=“12.5.1”/>12.5.1 Access control
+
+```ActionScrip3
+class A {
+    private namespace Key
+    private var friends = [ B ]
+    function beMyFriend( suitor ) {
+        for each( friend in friends )
+        {
+            if( suitor is friend ) return Key
+        }
+        return null
+    }
+    Key function makeMyDay() 
+    { 
+        trace("making my day") 
+    } 
+}
+
+class B {
+    function befriendAnA(a:A) {
+        var key : Namespace = a.beMyFriend(this)
+        if( key != null )
+        {
+            a.key::makeMyDay()
+        }
+    }
+}
+```
+
+### <a name=“12.5.2”/>12.5.2 Version control
+
+```ActionScrip3
+package p {
+public namespace V2
+public class A {
+    public function m() {}
+    V2 function m() {}
+}
+}
+
+import p.v1
+import p.v2
+import p.A
+
+// version 1
+
+class B extends A 
+{
+    public function m() {}
+}
+
+// version 2
+
+class B extends A 
+{
+    public function m() {}
+    V2 function m() {}
+}
+
+use namespace p.V2  // open p.V2, prefer it over public
+var a : A = new B
+a.m()
+```
+
+### <a name=“12.5.3”/>12.5.3 Vocabulary control
+
+Namespace definitions allow multiple vocabularies to be defined in a single class. This is a kind of polymorphism that is independent of the class abstraction. It is useful when you have common functionality that has a more than one public interface. You could use subclasses to express the overridden behavior, but if there is more than one vocabulary that needs to be mixed in, the number of combinations quickly explodes.
+
+```ActionScrip3
+package p {
+public namespace French
+public namespace Vegan
+public class Person {
+    public function sayIt() { /* say it in English */ }
+    French function sayIt() { /* say it in French */ }
+    public function eatIt() { /* eat steak */ }
+    Vegan  function eatIt() { /* eat vegan */
+}
+}
+
+import p.*
+
+var person = new Person()
+
+{
+    use namespace French
+    use namespace Vegan
+    person.sayIt()   // speak French
+    person.eatIt()   // eat vegan
+}
+
+{
+    person.sayIt()   // speak English
+    person.eatIt()   // eat meat
+}
+```
 
 <br/>
 
