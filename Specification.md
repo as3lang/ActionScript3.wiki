@@ -133,6 +133,12 @@ San Francisco, CA 94103
     * [10.2.2 Inheritance of interface methods](#10.2.2)
   * [10.3 Interface example](#10.3)
 * [11 Packages](#11)
+  * [11.1 Package namespace](#11.1)
+  * [11.2 Package members](#11.2)
+    * [11.2.1 Package property attributes](#11.2.1)
+  * [11.3 Package import](#11.3)
+    * [11.3.1 Single name aliases](#11.3.1)
+  * [11.4 Unnamed package](#11.4)
 * [12 Namespaces](#12)
 * [13 Lexical Structure](#13)
 * [14 Expressions](#14)
@@ -1573,7 +1579,178 @@ A few highlights of this example:
 
 # <a name="11"/>11 Packages
 
-TODO
+A package definition introduces a top-level namespace, suitable for organizing collections of type definitions into APIs.
+
+Unlike ordinary namespaces (hereafter referred to simply as namespaces), a package is a pure compile-time construct. A package directive qualifies the names of properties defined inside of it at compile time; references to a package's member definitions are given fully qualified names at compile time.
+
+```ActionScrip3
+package mx.core 
+{
+    class UIObject extends ...
+    {
+    }
+
+    .
+    .
+    .
+}
+```
+
+In this example, the fully qualified name for UIObject is `mx.core.UIObject`. An unqualified reference to UIObject will be fully qualified as `mx.core.UIObject` by the compiler.
+
+Package definitions may be discontinuous; the definition of a package may be spread over multiple package definitions, possibly in multiple source files.
+
+The semantics of loading packages is outside of the language definition. The compiler and virtual machine will have access to the package definitions in files that have been loaded by the embedding tool or runtime.
+
+## <a name="11.1"/>11.1 Package namespace
+
+The namespace name (the string used for equality comparison) of a package is the sequence of characters of its name. For example, the package in:
+
+```ActionScrip3
+package mx.core {
+    .
+    .
+    .
+}
+```
+
+is given the namespace name "mx.core".
+
+Package names are used to:
+
+  - Qualify the names of top-level definitions in a package
+  - Qualify the names of references to those definitions
+  - Import names into other packages.
+
+```ActionScrip3
+package acme.core 
+{
+    public class Widget { }    // qualifies Widget
+}
+
+import acme.core.*             // make visible all names in acme.core
+var widget : acme.core.Widget  // distinguishes a reference to Widget
+```
+
+Packages exist only at compile time. The static existence of packages allows us to give them certain properties that would not be possible if they could be manipulated at runtime. In particular:
+
+  - Package names may have embedded dots.
+  - Fully qualified package references may and must be expressed using the dot operator rather than the usual `::` syntax for qualified names
+
+But because there is no runtime value for a package name, packages cannot be aliased or otherwise used in an expression that uses a runtime value.
+
+When encountered in a valid context by the compiler, the meaning of a package name becomes fixed; any interpretation at runtime is no longer possible.
+
+For this reason, a package name always shadows locally defined names, independent of the scope chain, when that package name is used on the left hand side of a dot operator.
+
+```ActionScrip3
+package p 
+{
+    public var x = 10
+}
+import p.x
+function f()
+{
+    var p = { x : 20 }
+    trace(p.x)   // traces 10
+}
+f()
+```
+
+The following strict errors affect packages:
+
+  - It is a strict error to import a package that cannot be found.
+  - It is a strict error to reference a package property that cannot be found in an imported package.
+
+## <a name="11.2"/>11.2 Package members
+
+Definitions with the `public` attribute inside a package definition are implicitly qualified by the package namespace. Every kind of definition except for package definitions may appear directly inside a package definition, including variable, function, namespace, class, and interface definitions.
+
+### <a name=“11.2.1”/>11.2.1 Package property attributes
+
+The visibility of a name defined inside of a package is controlled by the attributes that appear in that definition. Allowed attributes include the following:
+
+|          |      |
+|:---------|------|
+| public   | Qualified by the package namespace |
+| internal | Qualified by the internal namespace for the current package [default] |
+
+It is a syntax error for more than one of these attributes to appear in a definition.
+
+## <a name="11.3"/>11.3 Package import
+
+The names of package members are made visible inside an external scope with an import directive. For example, the following code makes all public names defined in the package mx.core visible inside any scope that contains this directive:
+
+```ActionScrip3
+import mx.core.*
+```
+
+Individual names can be imported using an import directive with the fully qualified name to be imported. For example, the following code has the effect of making the class `mx.core.Image`, but no other names defined inside package `mx.core`, visible to an unqualified reference.
+
+```ActionScrip3
+import mx.core.Image
+```
+
+References to package members are fully qualified using the dot operator. When the meaning of a simple name is ambiguous, a fully qualified name can be used to indicate the intended binding. For example:
+
+```ActionScrip3
+import mx.core.*
+import player.core.*
+
+new Image    // error, mx.core.Image or player.core.Image?
+new player.core.Image   // okay
+```
+
+Visibility of package members outside of a package is controlled by access control namespaces. The default namespace of a package member is package `internal`. For example:
+
+```ActionScrip3
+package acme.core 
+{
+    public class Widget { }
+    class WidgetImpl {}    // default namespace is internal
+}
+
+import acme.core.*
+new WidgetImpl   // error, cannot find WidgetImpl
+new Widget       // okay, public names are always visible
+```
+
+In this example, class `WidgetImpl` is in the internal package namespace for package acme.core. This namespace is always open inside of any definition of package `acme.core`, and never open or accessible outside of a definition of `acme.core`.
+
+### <a name=“11.3.1”/>11.3.1 Single name aliases
+
+A name alias can be provided for single name import directives to avoid ambiguity of unqualified references, as shown in the following code:
+
+```ActionScrip3
+package acme.core 
+{
+    public class Widget { }
+}
+
+package mx.core 
+{
+    public class Widget { }
+}
+
+import AcmeWidget = acme.core.Widget
+import MxWidget = mx.core.Widget
+new AcmeWidget
+new MxWidget
+```
+
+When an alias is specified, the original fully qualified name can be used to refer to the imported definition. It is also possible to use the original unqualified name as long as the resulting reference is not ambiguous.
+
+## <a name="11.4"/>11.4 Unnamed package
+
+The unnamed package is defined by a package definition with no name specified, as shown in the following code:
+
+```ActionScrip3
+package 
+{
+}
+```
+
+The unnamed package is implicitly imported by all other packages and global code outside of any package. This makes it convenient for casual sharing of definitions between programs by making public definitions in the unnamed package always visible.
 
 <br/>
 
