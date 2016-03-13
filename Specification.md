@@ -127,6 +127,11 @@ San Francisco, CA 94103
       * [9.6.5.2 Implementing interface methods](#9.6.5.2)
     * [9.6.6 Bound methods](#9.6.6)
 * [10 Interfaces](#10)
+  * [10.1 Interface types](#10.1)
+  * [10.2 Interface methods](#10.2)
+    * [10.2.1 Visibility of interface methods](#10.2.1)
+    * [10.2.2 Inheritance of interface methods](#10.2.2)
+  * [10.3 Interface example](#10.3)
 * [11 Packages](#11)
 * [12 Namespaces](#12)
 * [13 Lexical Structure](#13)
@@ -1435,7 +1440,134 @@ trace(a==mc())   // trace true, mc remembers its this
 
 # <a name="10"/>10 Interfaces
 
-TODO
+Interfaces provide a way for programs to express contracts between the producers and consumers of objects. These contracts are type safe, easy to understand, and efficient to implement. Programs should not have to pay a significant performance penalty for using interfaces.
+
+An interface is a type whose methods must be defined by every class that claims to implement it. Multiple interfaces can be inherited by another interface through the `extends` clause or by a class through the `implements` clause. Instances of a class that implements an interface belong to the type represented by the interface. Interface definitions must only contain function definitions, which may include `get` and `set` methods.
+
+Interface methods are not public by default, but are added to the public namespace by the implementing method definition.
+
+## <a name="10.1"/>10.1 Interface types
+
+An interface definition introduces a type into the current scope. The interface type is described by a set of abstract method traits and a list of interfaces that it extends. This set of abstract traits must be fully implemented by any class that inherits the interface.
+
+An interface name refers to the interface type when it is used in a type annotation or an inheritance clause of a class or interface definition.
+
+```ActionScrip3
+interface I {}
+class A implements I {}    // I refers to type I
+var x : I  = new A         // In each of these uses too
+trace( x is I )
+var y : I = x as I
+```
+
+When a reference is bound to an interface at compile-time, the value of that reference is always the compile-time interface value, even if the interface definition would be shadowed by another property at runtime. This is shown in the following example:
+
+```ActionScrip3
+interface T {}
+class A implements T {}
+class B {}
+function f() {
+    var T = B
+    var x = new A
+    trace(x is T)  // T refers to interface T, not var T, traces true 
+}
+```
+
+In this example, T in the is expression refers to the outer interface `T`, not the inner var `T`.
+
+## <a name="10.2"/>10.2 Interface methods
+
+Classes that implement an interface method must use the `public` attribute to implement all interface methods that have the same identifier name. The following example shows a class that implements two inherited interfaces with public qualified methods.
+
+```ActionScrip3
+interface I 
+{
+    function f()
+}
+interface J
+{
+    function g()
+}
+
+class A implements I 
+{
+    public function f() {}
+    public function g() {}
+}
+```
+
+### <a name=“10.2.1”/>10.2.1 Visibility of interface methods
+
+Interface methods are visible when referenced through a property of the corresponding interface type or through a reference to the implementing class or subclass.
+
+```ActionScrip3
+var a : A = new A
+a.f()     // okay, f is visible through an A as {public}::f
+a.g()     // okay, g is visible through an A as {public}::g
+var i : I = b
+i.f()     // okay, f is still visible through an I as {I}::f
+i.g()     // error, g is not visible through an I as {I}::g
+```
+
+References through an object with an interface type are multinames that contain only the names qualified by the interface namespace and its super interface namespaces. This means that the names in the open namespaces (including public) will not be visible through a reference with an interface-typed base object. The motivation for this behavior is to express the idea of the interface as a contract between the producer and consumer of an object, with the contract specified by the names in the interface namespace alone.
+
+If the compile-time type of the base object is not an interface type, an unqualified reference will use the currently open namespaces (which includes public) to create a multiname in the normal way. Again, ambiguous references can be explicitly qualified with the interface name to avoid conflicts.
+
+### <a name=“10.2.2”/>10.2.2 Inheritance of interface methods
+
+The rules for implementing an inherited interface method are the same as the rules for overriding an inherited class method. Specifically, the name of the method, number and type of the parameters, and return type must match exactly.
+
+It is a verification error if a class implements an interface method with a method whose name matches, but the parameter count or types or return type do not match. It is a verifier error if a class inherits an interface method that it does not implement.
+
+## <a name="10.3"/>10.3 Interface example
+
+The following example shows how interfaces are defined and used.
+
+```ActionScrip3
+interface T 
+{
+    function f()
+}
+
+interface U 
+{
+    function f()
+    function g()
+}
+
+interface V extends T,U 
+{
+    function h()
+}
+
+class A implements V 
+{
+    public function f() {}   // implements {T,U}::f
+    public function g() {}   // implements {U}::g
+    public function h() {}   // implements {V}::h
+}
+
+var a : A = new A
+var t : T = a
+var u : U = a
+var v : V = a
+
+t.f()     // {T}::f referenced, T::f matched
+u.g()     // {U}::g referenced, U::g matched
+v.f()     // {T,U,V}::f referenced, {T,U}::f matched
+v.g()     // {T,U,V}::g referenced, U::g matched
+v.h()     // {T,U,V}::h referenced, V::h matched
+a.f()     // {public,…}::f referenced, public::f matched
+
+var o = a
+
+o.f()     // {public,…}::f referenced, public::f matched
+```
+
+A few highlights of this example:
+
+  - An implementing class must use `public` as an attribute to make the method implement all interface methods with a matching identifier.
+  - The static type of the base object of a reference controls which interface names are open in that reference if that type is an interface type.
 
 <br/>
 
