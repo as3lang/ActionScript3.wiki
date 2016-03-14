@@ -1954,7 +1954,10 @@ Lexical keywords are removed from the available program namespace during scannin
 The following list contains all keywords:
 
 ```ActionScrip3
-as break case catch class const continue default delete do else extends false finally for function if implements import in instanceof interface internal is native new null package private protected public return super switch this throw to true try typeof use var void while with
+as break case catch class const continue default delete do else extends
+false finally for function if implements import in instanceof interface
+internal is native new null package private protected public return super
+switch this throw to true try typeof use var void while with
 ```
 
 The following list contains all identifiers that are syntactic keywords:
