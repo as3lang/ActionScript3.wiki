@@ -152,6 +152,34 @@ San Francisco, CA 94103
   * [13.1 Lexical](#13.1)
   * [13.2 Syntactic](#13.2)
 * [14 Expressions](#14)
+  * [14.1 Identifiers](#14.1)
+  * [14.2 Primary expressions](#14.2)
+  * [14.3 Reserved namespace expressions](#14.3)
+  * [14.4 Parenthesized expressions](#14.4)
+  * [14.5 Function expression](#14.5)
+  * [14.6 Object initialiser](#14.6)
+  * [14.7 Array initialiser](#14.7)
+  * [14.8 XML initialisers](#14.8)
+  * [14.9 Super expression](#14.9)
+  * [14.10 Postfix Expressions](#14.10)
+  * [14.11 New expressions](#14.11)
+  * [14.12 Property accessors](#14.12)
+  * [14.13 Query operators](#14.13)
+  * [14.14 Call expressions](#14.14)
+  * [14.15 Unary expressions](#14.15)
+  * [14.16 Binary expressions](#14.16)
+    * [14.16.1 Multiplicative expressions](#14.16.1)
+    * [14.16.2 Additive expressions](#14.16.2)
+    * [14.16.3 Shift expressions](#14.16.3)
+    * [14.16.4 Relational expressions](#14.16.4)
+    * [14.16.5 Equality expressions](#14.16.5)
+    * [14.16.6 Bitwise expressions](#14.16.6)
+    * [14.16.7 Logical expressions](#14.16.7)
+  * [14.17 Conditional expressions](#14.17)
+  * [14.18 Non-assignment expressions](#14.18)
+  * [14.19 Assignment expressions](#14.19)
+  * [14.20 List expressions](#14.20)
+  * [14.21 Type expressions](#14.21)
 * [15 Statements](#15)
 * [16 Directives](#16)
 * [17 Definitions](#17)
@@ -2016,7 +2044,34 @@ In these cases, the grammar requires an identifier after the namespace keyword.
 # <a name="14"/>14 Expressions
 
 TODO
-
+## <a name="14.1"/>14.1 Identifiers
+## <a name="14.2"/>14.2 Primary expressions
+## <a name="14.3"/>14.3 Reserved namespace expressions
+## <a name="14.4"/>14.4 Parenthesized expressions
+## <a name="14.5"/>14.5 Function expression
+## <a name="14.6"/>14.6 Object initialiser
+## <a name="14.7"/>14.7 Array initialiser
+## <a name="14.8"/>[14.8 XML initialisers]
+## <a name="14.9"/>14.9 Super expression
+## <a name="14.10"/>14.10 Postfix Expressions
+## <a name="14.11"/>14.11 New expressions
+## <a name="14.12"/>14.12 Property accessors
+## <a name="14.13"/>14.13 Query operators
+## <a name="14.14"/>14.14 Call expressions
+## <a name="14.15"/>14.15 Unary expressions
+## <a name="14.16"/>14.16 Binary expressions
+### <a name=“14.16.1”/>14.16.1 Multiplicative expressions
+### <a name=“14.16.2”/>14.16.2 Additive expressions
+### <a name=“14.16.3”/>14.16.3 Shift expressions
+### <a name=“14.16.4”/>14.16.4 Relational expressions
+### <a name=“14.16.5”/>14.16.5 Equality expressions
+### <a name=“14.16.6”/>14.16.6 Bitwise expressions
+### <a name=“14.16.7”/>14.16.7 Logical expressions
+## <a name="14.17"/>14.17 Conditional expressions
+## <a name="14.18"/>14.18 Non-assignment expressions
+## <a name="14.19"/>14.19 Assignment expressions
+## <a name="14.20"/>14.20 List expressions
+## <a name="14.21"/>14.21 Type expressions
 <br/>
 
 
