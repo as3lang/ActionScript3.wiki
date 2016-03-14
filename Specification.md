@@ -173,6 +173,11 @@ San Francisco, CA 94103
   * [19.10 Error objects](#19.10)
 * [20 Compatibility with the static profile](#20)
 * [21 Compatibility with ECMAScript edition 3](#21)
+  * [21.1 this inside of nested function](#21.1)
+  * [21.2 No boxing of primitives](#21.2)
+  * [21.3 Assignment to const is a runtime exception](#21.3)
+  * [21.4 Class names are const](#21.4)
+  * [21.5 Array arguments object](#21.5)
 * [22 Compatibility with E4X](#22)
 
 <br/>
@@ -2312,20 +2317,39 @@ The form and function of the native objects is the same as ECMA-262 edition 3 ex
 
 # <a name="20"/>20 Compatibility with the static profile
 
-TODO
+The static profile defines a dialect that is a subset of ActionScript 3.0. It allows for the static interpretation of type names and the reporting of verifier errors ahead-of-time.
 
 <br/>
 
 
 # <a name="21"/>21 Compatibility with ECMAScript edition 3
 
-TODO
+While we have made this edition as compatible as possible with the ECMAScript (ECMA-262) edition 3 language specification, there are certain behaviors for which there is no clear use case and keeping them as-is would have been placed an unneeded heavy burden on the new features of the language. In such cases, we have made small and calculated changes to allow the new definition to be simpler and easier to use.
+
+## <a name="21.1"/>21.1 this inside of nested function
+
+In ECMA-262 edition 3, when `this` appears in a nested function, it is bound to the global object if the function is called lexically, without an explicit receiver object. In ActionScript 3.0, `this` is bound to the innermost nested this when the function is called lexically.
+
+## <a name="21.2"/>21.2 No boxing of primitives
+
+In ECMA-262 edition 3, primitive values (Boolean, Number, String) are boxed in Object values in various contexts. In ActionScript 3.0, primitives are permanently sealed Objects. Unlike boxed objects, attempts to dynamically extend a sealed object results in a runtime exception.
+
+## <a name="21.3"/>21.3 Assignment to const is a runtime exception
+
+In ECMA-262 edition 3, primitive assignment to read-only properties failed silently. In ActionScript 3.0, primitive assignment to read-only properties causes a runtime error to be thrown.
+
+## <a name="21.4"/>21.4 Class names are const
+
+In ECMA-262 edition 3, constructor functions were writable. In ActionScript 3.0, we implement these properties with class definitions, which are read only.
+
+## <a name="21.5"/>21.5 Array arguments object
+
+In ECMA-262 edition 3, the function arguments property is a generic Object. In ActionScript 3.0, arguments is an Array.
 
 <br/>
 
-
 # <a name="22"/>22 Compatibility with E4X
 
-TODO
+We have made ActionScript 3.0 as compatible as possible with the ECMAScript for XML (E4X) specification (ECMA-357 edition 2). ActionScript 3.0 diverges from the E4X specification in a small number of cases due to minor errors in the current edition of the E4X specification.
 
 <br/>
