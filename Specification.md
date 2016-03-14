@@ -2153,7 +2153,7 @@ The form and function of the native objects is the same as ECMA-262 edition 3 ex
 |   | Array.prototype.sort           |
 |   | Array.prototype.splice         |
 |   | Array.prototype.unshift        |
-|   | Array.[[Put]]                  |
+|   | Array.\[\[Put\]\]                  |
 |   | Array.length                   |
 
 ## <a name="19.5"/>19.5 String objects
