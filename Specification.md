@@ -2120,7 +2120,6 @@ The form and function of the native objects is the same as ECMA-262 edition 3 ex
 |   | Object.prototype.isPrototypeOf        |
 |   | Object.prototype.propertyIsEnumerable |
 
-
 ## <a name="19.3"/>19.3 Function objects
 
 |   | Function object                |
@@ -2153,15 +2152,161 @@ The form and function of the native objects is the same as ECMA-262 edition 3 ex
 |   | Array.prototype.sort           |
 |   | Array.prototype.splice         |
 |   | Array.prototype.unshift        |
-|   | Array.\[\[Put\]\]                  |
+|   | Array.\[\[Put\]\]              |
 |   | Array.length                   |
 
 ## <a name="19.5"/>19.5 String objects
+
+|   | String object                      |
+|:--|:-----------------------------------|
+|   | String                             |
+|   | String.prototype                   |
+|   | String.fromCharCode                |
+|   | String.prototype.constructor       |
+|   | String.prototype.toString          |
+|   | String.prototype.valueOf           |
+|   | String.prototype.charAt            |
+|   | String.prototype.charCodeAt        |
+|   | String.prototype.concat            |
+|   | String.prototype.indexOf           |
+|   | String.prototype.lastIndexOf       |
+|   | String.prototype.localeCompare     |
+|   | String.prototype.match             |
+|   | String.prototype.replace           |
+|   | String.prototype.search            |
+|   | String.prototype.slice             |
+|   | String.prototype.split             |
+|   | String.prototype.substring         |
+|   | String.prototype.toLowerCase       |
+|   | String.prototype.toLocaleLowerCase |
+|   | String.prototype.toUpperCase       |
+|   | String.prototype.toLocaleUpperCase |
+|   | String.\[\[Value\]\]               |
+|   | String.length                      |
+
 ## <a name="19.6"/>19.6 Boolean objects
+
+|   | Boolean object                |
+|:--|:------------------------------|
+|   | Boolean                       |
+|   | Boolean.prototype             |
+|   | Boolean.prototype.constructor |
+|   | Boolean.prototype.toString    |
+|   | Boolean.prototype.valueOf     |
+
 ## <a name="19.7"/>19.7 Number objects
+
+|   | Number object                   |
+|:--|:--------------------------------|
+|   | Number                          |
+|   | Number.prototype                |
+|   | Number.MAX_VALUE                |
+|   | Number.MIN_VALUE                |
+|   | Number.NaN                      |
+|   | Number.NEGATIVE_INFINITY        |
+|   | Number.POSITIVE_INFINITY        |
+|   | Number.prototype.constructor    |
+|   | Number.prototype.toString       |
+|   | Number.prototype.toLocaleString |
+|   | Number.prototype.valueOf        |
+|   | Number.prototype.toFixed        |
+|   | Number.prototype.toExponential  |
+|   | Number.prototype.toPrecision    |
+
 ## <a name="19.8"/>19.8 Math object
+
+|   | Math object  |
+|:--|:-------------|
+|   | Math.E       |
+|   | Math.LN10    |
+|   | Math.LN2     |
+|   | Math.LOG2E   |
+|   | Math.LOG10E  |
+|   | Math.PI      |
+|   | Math.SQRT1_2 |
+|   | Math.SQRT2   |
+|   | Math.abs     |
+|   | Math.acos    |
+|   | Math.asin    |
+|   | Math.atan    |
+|   | Math.atan2   |
+|   | Math.ceil    |
+|   | Math.cos     |
+|   | Math.exp     |
+|   | Math.floor   |
+|   | Math.log     |
+|   | Math.max     |
+|   | Math.min     |
+|   | Math.pow     |
+|   | Math.random  |
+|   | Math.round   |
+|   | Math.sin     |
+|   | Math.sqrt    |
+|   | Math.tan     |
+
+
 ## <a name="19.9"/>19.9 Date objects
+
+|   | Date object                       |
+|:--|:----------------------------------|
+|   | Date                              |
+|   | Date.prototype                    |
+|   | Date.parse                        |
+|   | Date.UTC                          |
+|   | Date.prototype.constructor        |
+|   | Date.prototype.toString           |
+|   | Date.prototype.toDateString       |
+|   | Date.prototype.toTimeString       |
+|   | Date.prototype.toLocaleString     |
+|   | Date.prototype.toLocaleDateString |
+|   | Date.prototype.toLocaletimeString |
+|   | Date.prototype.valueOf            |
+|   | Date.prototype.getTime            |
+|   | Date.prototype.getFullYear        |
+|   | Date.prototype.getUTCFullYear     |
+|   | Date.prototype.getMonth           |
+|   | Date.prototype.getUTCMonth        |
+|   | Date.prototype.getDate            |
+|   | Date.prototype.getUTCDate         |
+|   | Date.prototype.getDay             |
+|   | Date.prototype.getUTCDay          |
+|   | Date.prototype.getHours           |
+|   | Date.prototype.getUTCHours        |
+|   | Date.prototype.getMinutes         |
+|   | Date.prototype.getUTCMinutes      |
+|   | Date.prototype.getSeconds         |
+|   | Date.prototype.getUTCSeconds      |
+|   | Date.prototype.getMilliseconds    |
+|   | Date.prototype.getUTCMilliseconds |
+|   | Date.prototype.getTimezoneOffset  |
+|   | Date.prototype.setTime            |
+|   | Date.prototype.setMilliseconds    |
+|   | Date.prototype.setUTCMilliseconds |
+|   | Date.prototype.setSeconds         |
+|   | Date.prototype.setUTCSeconds      |
+|   | Date.prototype.setMinutes         |
+|   | Date.prototype.setUTCMinutes      |
+|   | Date.prototype.setHours           |
+|   | Date.prototype.setUTCHours        |
+|   | Date.prototype.setDate            |
+|   | Date.prototype.setUTCDate         |
+|   | Date.prototype.setMonth           |
+|   | Date.prototype.setUTCMonth        |
+|   | Date.prototype.setFullYear        |
+|   | Date.prototype.setUTCFullYear     |
+|   | Date.prototype.toUTCString        |
+
 ## <a name="19.10"/>19.10 Error objects
+
+|   | Error object                |
+|:--|:----------------------------|
+|   | Error                       |
+|   | Error.prototype             |
+|   | Error.prototype.constructor |
+|   | Error.prototype.name        |
+|   | Error.prototype.message     |
+|   | Error.prototype.toString    |
+
 <br/>
 
 
