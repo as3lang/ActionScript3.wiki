@@ -149,6 +149,8 @@ San Francisco, CA 94103
     * [12.5.2 Version control](#12.5.2)
     * [12.5.3 Vocabulary control](#12.5.3)
 * [13 Lexical Structure](#13)
+  * [13.1 Lexical](#13.1)
+  * [13.2 Syntactic](#13.2)
 * [14 Expressions](#14)
 * [15 Statements](#15)
 * [16 Directives](#16)
@@ -1945,7 +1947,46 @@ var person = new Person()
 
 # <a name="13"/>13 Lexical Structure
 
-TODO
+## <a name="13.1"/>13.1 Lexical
+
+Lexical keywords are removed from the available program namespace during scanning. It is a syntax error to use any of these names except as indicated by the grammar. Syntactic keywords appear to the lexical scanner as identifier tokens, but are given special meaning in certain contexts by the parser.
+
+The following list contains all keywords:
+
+```ActionScrip3
+as break case catch class const continue default delete do else extends false finally for function if implements import in instanceof interface internal is native new null package private protected public return super switch this throw to true try typeof use var void while with
+```
+
+The following list contains all identifiers that are syntactic keywords:
+
+```ActionScrip3
+each get set namespace include dynamic final native override static
+```
+
+## <a name="13.2"/>13.2 Syntactic
+
+Identifiers with special meaning become keywords in certain syntactic contexts:
+
+  - In a for-each-in statement between the `for` token and the `(` token:  
+    `each`
+
+  - In a function definition between the `function` token and an identifier token:  
+    `get` `set`
+
+  - As the first word of a directive:  
+    `namespace` `include`
+
+  - In an attribute list or wherever an attribute list can be used:  
+    `dynamic` `final` `native` `override` `static`
+
+It is a syntax error to use a syntactic keyword in a context where it is treated as a keyword:
+
+```ActionScrip3
+namespace = "hello"
+namespace()
+```
+
+In these cases, the grammar requires an identifier after the namespace keyword.
 
 <br/>
 
