@@ -2051,7 +2051,7 @@ TODO
 ## <a name="14.5"/>14.5 Function expression
 ## <a name="14.6"/>14.6 Object initialiser
 ## <a name="14.7"/>14.7 Array initialiser
-## <a name="14.8"/>[14.8 XML initialisers]
+## <a name="14.8"/>14.8 XML initialisers
 ## <a name="14.9"/>14.9 Super expression
 ## <a name="14.10"/>14.10 Postfix Expressions
 ## <a name="14.11"/>14.11 New expressions
@@ -2072,6 +2072,39 @@ TODO
 ## <a name="14.19"/>14.19 Assignment expressions
 ## <a name="14.20"/>14.20 List expressions
 ## <a name="14.21"/>14.21 Type expressions
+
+**Syntax**
+
+TypeExpression<sup>β</sup>
+ 
+NonAssignmentExpressionβ
+
+TypeExpression is used in a typed identifier definition, result type definition, and extends and implements declarations of classes and interfaces.
+
+```ActionScrip3
+var x : String
+function f() : Number { return y }
+class A extends B implements C, D {}
+```
+
+**Verification**
+
+TypeExpression : AssignmentExpression
+
+  - If AssignmentExpression consists of the identifier *
+  - Return type *
+  - Return the result of verifying AssignmentExpression
+
+**Evaluation**
+
+TypeExpression : AssignmentExpression
+
+  - Let ref be the result of evaluating AssignmentExpression
+  - Let val be the result of readReference(ref)
+  - If isType(val,Type) equals false
+  - Throw TypeError
+  - Return val
+
 <br/>
 
 
