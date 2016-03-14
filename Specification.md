@@ -2075,9 +2075,9 @@ TODO
 
 **Syntax**
 
-TypeExpression<sup>β</sup>
- 
-NonAssignmentExpressionβ
+|   | TypeExpression<sup>β</sup> |
+|:--|----------------------------| 
+|   | NonAssignmentExpression<sup>β</sup> |
 
 TypeExpression is used in a typed identifier definition, result type definition, and extends and implements declarations of classes and interfaces.
 
