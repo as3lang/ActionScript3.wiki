@@ -2043,7 +2043,13 @@ In these cases, the grammar requires an identifier after the namespace keyword.
 
 # <a name="14"/>14 Expressions
 
-TODO
+The syntax in this section contains the following superscript and subscript symbols:
+
+  - The `opt` subscript is attached to symbols that are optional.
+  - The `allowIn` superscript is attached to nonterminals that can be defined with a production rule that contains the `in` operator.
+  - The `noIn` superscript is attached to nonterminals with definitions that do not include a production rule that contains the `in` operator. This superscript is necessary to avoid conflicts between the `in` operator as part of a relational expression and the `in` operator as part of a `for` statement.
+  - The `β` superscript is shorthand notation that denotes a nonterminal with a pair of definitions: an `allowIn` version and a `noIn` version.
+
 ## <a name="14.1"/>14.1 Identifiers
 ## <a name="14.2"/>14.2 Primary expressions
 ## <a name="14.3"/>14.3 Reserved namespace expressions
@@ -2075,9 +2081,9 @@ TODO
 
 **Syntax**
 
-|   | TypeExpression<sup>β</sup> |
+|   | TypeExpression<sup>`β`</sup> |
 |:--|----------------------------| 
-|   | NonAssignmentExpression<sup>β</sup> |
+|   | NonAssignmentExpression<sup>`β`</sup> |
 
 TypeExpression is used in a typed identifier definition, result type definition, and extends and implements declarations of classes and interfaces.
 
