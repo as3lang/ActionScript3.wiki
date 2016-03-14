@@ -2092,24 +2092,70 @@ The form and function of the native objects is the same as ECMA-262 edition 3 ex
 
 ## <a name="19.1"/>19.1 Global object
 
-|| Global object |
-|:--|:----------|
-|   | NaN       |
-|   | Infinity  |
-|   | undefined |
-|   | parseInt  |
-|   | parseFloat |
-|   | isNaN     |
-|   | isFinite  |
-|   | decodeURI |
+|   | Global object      |
+|:--|:-------------------|
+|   | NaN                |
+|   | Infinity           |
+|   | undefined          |
+|   | parseInt           |
+|   | parseFloat         |
+|   | isNaN              |
+|   | isFinite           |
+|   | decodeURI          |
 |   | decodeURIComponent |
-|   | encodeURI |
+|   | encodeURI          |
 |   | encodeURIComponent |
 
-
 ## <a name="19.2"/>19.2 Object objects
+
+|   | Object object                         |
+|:--|:--------------------------------------|
+|   | Object                                |
+|   | Object.prototype                      |
+|   | Object.prototype.constructor          |
+|   | Object.prototype.toString             |
+|   | Object.prototype.toLocaleString       |
+|   | Object.prototype.valueOf              |
+|   | Object.prototype.hasOwnProperty       |
+|   | Object.prototype.isPrototypeOf        |
+|   | Object.prototype.propertyIsEnumerable |
+
+
 ## <a name="19.3"/>19.3 Function objects
+
+|   | Function object                |
+|:--|:-------------------------------|
+|   | Function                       |
+|   | Function.prototype             |
+|   | Function.prototype.constructor |
+|   | Function.prototype.toString    |
+|   | Function.prototype.apply       |
+|   | Function.prototype.call        |
+|   | Function.length                |
+|   | Function.prototype             |
+
 ## <a name="19.4"/>19.4 Array objects
+
+|   | Array object                   |
+|:--|:-------------------------------|
+|   | Array                          |
+|   | Array.prototype                |
+|   | Array.prototype.constructor    |
+|   | Array.prototype.toString       |
+|   | Array.prototype.toLocaleString |
+|   | Array.prototype.concat         |
+|   | Array.prototype.join           |
+|   | Array.prototype.pop            |
+|   | Array.prototype.push           |
+|   | Array.prototype.reverse        |
+|   | Array.prototype.shift          |
+|   | Array.prototype.slice          |
+|   | Array.prototype.sort           |
+|   | Array.prototype.splice         |
+|   | Array.prototype.unshift        |
+|   | Array.[[Put]]                  |
+|   | Array.length                   |
+
 ## <a name="19.5"/>19.5 String objects
 ## <a name="19.6"/>19.6 Boolean objects
 ## <a name="19.7"/>19.7 Number objects
