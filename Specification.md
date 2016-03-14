@@ -156,6 +156,10 @@ San Francisco, CA 94103
 * [16 Directives](#16)
 * [17 Definitions](#17)
 * [18 Errors](#18)
+  * [18.1 Class errors](#18.1)
+  * [18.2 Interface errors](#18.2)
+  * [18.3 Package errors](#18.3)
+  * [18.4 Namespace errors](#18.4)
 * [19 Native objects](#19)
 * [20 Compatibility with the static profile](#20)
 * [21 Compatibility with ECMAScript edition 3](#21)
@@ -2024,7 +2028,50 @@ TODO
 
 # <a name="18"/>18 Errors
 
-TODO
+## <a name="18.1"/>18.1 Class errors
+
+The following errors may occur while parsing or verifying a class definition:
+
+  - Defining a class with the name of another definition in the same scope
+  - Defining a class that extends itself directly or indirectly
+  - Defining a constructor with a namespace attribute that is different than the namespace attribute of its class
+  - Defining a constructor with a result type
+  - Defining a constructor that calls its super constructor more than once
+  - Defining a constructor that calls its super constructor accessing a non-local property
+  - Introducing a method or variable with the same name as an inherited method or variable
+  - Overriding a variable
+  - Overriding a final method
+  - Overriding a method that is not defined in a base class
+  - Overriding a method with a method that has a different number, types of parameters, or result type
+
+## <a name="18.2"/>18.2 Interface errors
+
+The following errors may occur while parsing or verifying an interface definition:
+
+  - Defining an interface with the name of another definition in the same scope
+  - Defining an interface that extends itself directly or indirectly
+  - Defining an interface with a body that contain a definition or statement other than a function definition with no block
+  - Defining an interface method with the same identifier as an inherited interface method
+  - Defining an interface method with an attribute
+
+## <a name="18.3"/>18.3 Package errors
+
+The following list describes package errors:
+
+  - It is a parser error to define a package inside a package.
+  - It is a parser error to use attributes on a package definition.
+  - It is a parser error to import a package's names into itself
+  - It is a strict error to import the same name more than once into the same package.
+  - It is a strict error to import a package that cannot be found.
+  - It is a strict error to reference a package property that cannot be found in an imported package.
+
+## <a name="18.4"/>18.4 Namespace errors
+
+The following list describes namespace errors:
+
+  - It is a verifier error to use an expression that does not have a compile-time constant namespace value in a use namespace directive.
+  - It is a verifier error to use an attribute expression that is not a compile-time constant namespace value as a definition attribute.
+  - It is a verifier error to use a user-defined namespace as an attribute except to define a class or instance property.
 
 <br/>
 
