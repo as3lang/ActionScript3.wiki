@@ -161,6 +161,16 @@ San Francisco, CA 94103
   * [18.3 Package errors](#18.3)
   * [18.4 Namespace errors](#18.4)
 * [19 Native objects](#19)
+  * [19.1 Global object](#19.1)
+  * [19.2 Object objects](#19.2)
+  * [19.3 Function objects](#19.3)
+  * [19.4 Array objects](#19.4)
+  * [19.5 String objects](#19.5)
+  * [19.6 Boolean objects](#19.6)
+  * [19.7 Number objects](#19.7)
+  * [19.8 Math object](#19.8)
+  * [19.9 Date objects](#19.9)
+  * [19.10 Error objects](#19.10)
 * [20 Compatibility with the static profile](#20)
 * [21 Compatibility with ECMAScript edition 3](#21)
 * [22 Compatibility with E4X](#22)
@@ -2078,8 +2088,34 @@ The following list describes namespace errors:
 
 # <a name="19"/>19 Native objects
 
-TODO
+The form and function of the native objects is the same as ECMA-262 edition 3 except that all prototype properties are also implemented as class methods. Prototype properties that are functions are implemented as regular methods. Prototype properties that are variables are implemented as a pair of get and set methods that forward state to the prototype property.
 
+## <a name="19.1"/>19.1 Global object
+
+| Global object |
+|:--|:----------|
+|   | NaN       |
+|   | Infinity  |
+|   | undefined |
+|   | parseInt  |
+|   | parseFloat |
+|   | isNaN     |
+|   | isFinite  |
+|   | decodeURI |
+|   | decodeURIComponent |
+|   | encodeURI |
+|   | encodeURIComponent |
+
+
+## <a name="19.2"/>19.2 Object objects
+## <a name="19.3"/>19.3 Function objects
+## <a name="19.4"/>19.4 Array objects
+## <a name="19.5"/>19.5 String objects
+## <a name="19.6"/>19.6 Boolean objects
+## <a name="19.7"/>19.7 Number objects
+## <a name="19.8"/>19.8 Math object
+## <a name="19.9"/>19.9 Date objects
+## <a name="19.10"/>19.10 Error objects
 <br/>
 
 
