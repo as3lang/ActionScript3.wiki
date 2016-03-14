@@ -2092,7 +2092,7 @@ The form and function of the native objects is the same as ECMA-262 edition 3 ex
 
 ## <a name="19.1"/>19.1 Global object
 
-| Global object |
+|| Global object |
 |:--|:----------|
 |   | NaN       |
 |   | Infinity  |
