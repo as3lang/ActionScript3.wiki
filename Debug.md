@@ -319,10 +319,14 @@ If you are into programming your own debug tools you could for example redirect 
 
 Example
 ```actionscript
+
+     private var _debug:Socket = new Socket( "localhost", 666 );
+
      function traceListener( file_name:String, linenum:int, method_name:String, method_args:String):void
      {
          //trace( method_name + "( " + method_args.join( ", " ) + " )" );
-
+         _debug.writeUTFBytes( method_name + "( " + method_args.join( ", " ) + " )" );
+         _debug.flush();
      }
 ```
 
@@ -334,7 +338,7 @@ TODO
 GDB
 ---
 
-TODO
+TODO (for redtamarin only)
 
 
 
