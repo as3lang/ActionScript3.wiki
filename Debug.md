@@ -315,6 +315,16 @@ Here an example on how to use it
 
 Read the [Undocumented](Undocumented) wiki pages for more documentation.
 
+If you are into programming your own debug tools you could for example redirect the output from the trace function listener to an external app via socket for example.
+
+Example
+```actionscript
+     function traceListener( file_name:String, linenum:int, method_name:String, method_args:String):void
+     {
+         //trace( method_name + "( " + method_args.join( ", " ) + " )" );
+
+     }
+```
 
 Adobe Scout
 -----------
@@ -355,6 +365,7 @@ See
   - [How To Use a Profiler To Get Better Performance](http://jacksondunstan.com/articles/1763)
   - [Flash Builder 4.7 - Using the Flash Builder profiler](http://help.adobe.com/en_US/flashbuilder/using/WS6f97d7caa66ef6eb1e63e3d11b6c4d0d21-7e46.html)
   - [Using the profiling tools in Flash Builder to improve the performance of Flash Professional projects](http://www.adobe.com/devnet/flash-builder/articles/flash-builder-profiling-tools.html)
+  - [documentation of flash.trace.Trace](https://forums.adobe.com/thread/298647?tstart=0)
 
 
 
