@@ -1,0 +1,109 @@
+Undocumented
+============
+
+Some part of ActionScript 3 are not documented or poorly documented or almost unknown.
+
+
+Goto
+----
+
+Found in another Jackson Dunstan blog post [The Goto Keyword](http://jacksondunstan.com/articles/2584).
+
+> AS3 has a controversial new keyword: goto. It’s not documented,  
+> but this article will tell you how it works. It’ll also talk about  
+> why you might want to use it to improve performance or even make  
+> your code more readable (gasp!).  
+>  
+> First, goto isn’t documented in Adobe’s documentation so what I’m  
+> writing here I’ve learned only by experimentation with the AIR 13 SDK.
+
+let's make a quick test with [as3shebang](https://github.com/Corsaair/as3shebang)
+```actionscript
+#!/usr/bin/as3shebang
+
+trace( "hello world" );
+
+var visited:Boolean = false;
+someblock:
+        trace("someblock");
+        if (visited) goto after;
+        visited = true;
+        trace("now have visited");
+
+goto someblock;
+
+after:
+        trace("after");
+```
+
+output
+```
+hello world
+someblock
+now have visited
+someblock
+after
+```
+
+
+flash.trace.Trace
+-----------------
+
+Not exactly not documented at all but not in the official Adobe documentation.
+
+Remember the **AS3Trace=1** option in `mm.cfg` ?  
+or the `redshell` flag `-Dastrace` ?
+
+Well, all these are accessible via the `flash.trace` package.
+
+Except if you go to the [ActionScript® 3.0 Reference for the Adobe® Flash® Platform](http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/), you will not see this package listed.
+
+If you look into the avmplus source code you can find it here  
+[avmplus/extensions/Trace.as](https://github.com/adobe-flash/avmplus/blob/master/extensions/Trace.as)  
+and with Redtamarin I documented it a bit more ;)  
+[redtamarin/src/extensions/Trace.as](https://github.com/Corsaair/redtamarin/blob/master/src/extensions/Trace.as)
+
+And here the [nice asdoc output from Redtamarin documentation](http://docs.redtamarin.com/latest/flash/trace/Trace.html).
+
+
+Here how to use it
+```actionscript
+     import flash.trace.Trace;
+     
+     //custom trace function
+     function traceListener( file_name:String, linenum:int, method_name:String, method_args:String):void
+     {
+         trace( method_name + "( " + method_args.join( ", " ) + " )" );
+     }
+     
+     //start the tracing
+     Trace.setListener( traceListener );
+     Trace.setLevel( Trace.METHODS_AND_LINES_WITH_ARGS, Trace.LISTENER );
+     
+     //more code here
+     
+     //stop the tracing
+     Trace.setLevel( Trace.OFF, Trace.LISTENER );
+```
+
+In `redshell` you can see the command-line documentation  
+`[-Dastrace N] display AS execution information, where N is [1..4]`  
+but it does not really say what is the different from `1` to `4`
+
+Here a little helper
+
+| Index | Constant | Description |
+|:------|:---------|:------------|
+| 1     | `Trace.METHODS` | Logs method entry only. |
+| 2     | `Trace.METHODS_WITH_ARGS` |  Logs method entry and arguments. |
+| 3     | `Trace.METHODS_AND_LINES` | Logs method entry and line numbers. |
+| 4     | `Trace.METHODS_AND_LINES_WITH_ARGS` | Logs method entry, arguments and line numbers. |
+
+You basically have 4 levels of trace, with the following format "AVMINF: LINE/MTHD".
+
+If you want to define your own function listener use this function signature  
+```actionscript
+function traceListener( file_name:String, linenum:int, method_name:String, method_args:String):void;
+```
+
+
