@@ -280,6 +280,41 @@ Follow the two blog posts by Jackson Dunstan
 
 You can use `getSize()` for many other things like optimizing your data packets with the ActionScript Message Format (AMF).
 
+flash.trace.Trace
+-----------------
+
+You will need a debug runtime and It allows to you trace every single call to any function that is being called in the AVM2 at runtime.
+
+Be careful, this is extremely verbose.
+
+So, why use it from AS3 code vs from the `mm.cfg` option ?
+
+When you use the option `ASTrace=1` in `mm.cfg` it traces everything from the start and never stop.
+
+But when you use from AS3, you can enable/disable it anytime, and so only enable it for that little part of code execution where you want to really see all the details.
+
+Here an example on how to use it
+```actionscript
+     import flash.trace.Trace;
+     
+     //custom trace function
+     function traceListener( file_name:String, linenum:int, method_name:String, method_args:String):void
+     {
+         trace( method_name + "( " + method_args.join( ", " ) + " )" );
+     }
+     
+     //start the tracing
+     Trace.setListener( traceListener );
+     Trace.setLevel( Trace.METHODS_AND_LINES_WITH_ARGS, Trace.LISTENER );
+     
+     //more code here
+     
+     //stop the tracing
+     Trace.setLevel( Trace.OFF, Trace.LISTENER );
+```
+
+Read the [Undocumented] wiki pages for more documentation.
+
 
 Adobe Scout
 -----------
