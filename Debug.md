@@ -144,7 +144,97 @@ Follow those steps
      eg. `$ adl myApp.xml` (debug is activated by default)
 
 
+Once the AIR app is running you will find a `flashlog.txt` file generated at root of the app.
 
+If the AIR app is a mobile app running on a device you will need to access the device file system to read `flashlog.txt`, to do that you can use a tool like [Macroplant iExplorer](https://www.macroplant.com/iexplorer/) or [Android File Transfer](https://www.android.com/filetransfer/).
+
+### Advanced Usage
+
+In the blog post [AS3 hidden treasure in the mm.cfg file. Revealing and documenting many Flash secrets!](http://jpauclair.net/2010/02/10/mmcfg-treasure/) you can find numerous undocumented and advanced options you can setup in `mm.cfg`.
+
+For example
+```
+TraceOutputFileEnable=1
+AS3Trace=1
+```
+
+will output something like
+```
+30976 AVMINF: MTHD flash.events::ProgressEvent ()
+30976 AVMINF: MTHD flash.events::ProgressEvent ()
+30977 AVMINF: MTHD flash.events::Event ()
+30977 AVMINF: MTHD flash.events::Event ()
+30977 AVMINF: MTHD Object ()
+30977 AVMINF: MTHD Object ()
+30978 AVMINF: MTHD flash.net::URLLoader/onProgress ()
+30978 AVMINF: MTHD flash.net::URLLoader/onProgress ()
+30978 AVMINF: MTHD flash.events::ProgressEvent/get bytesLoaded ()
+30978 AVMINF: MTHD flash.events::ProgressEvent/get bytesTotal ()
+30979 AVMINF: MTHD flash.events::EventDispatcher/dispatchEvent ()
+30979 AVMINF: MTHD flash.events::ProgressEvent/clone ()
+30979 AVMINF: MTHD flash.events::ProgressEvent ()
+30979 AVMINF: MTHD flash.events::Event ()
+30979 AVMINF: MTHD flash.events::Event ()
+30979 AVMINF: MTHD Object ()
+30980 AVMINF: MTHD Object ()
+```
+
+
+Flash Preload Profiler
+----------------------
+
+From the same guy who found out many undocumented features in the `mm.cfg` file come a very interesting technique for debugging.
+
+In `mm.cfg` you have this option **PreloadSwf=file.swf?flashvar1=value&…**
+
+> Lets you specify a SWF to be loaded before the main swf.  
+> This is the profiler agent, a little flash app (ProfilerAgent.swf)  
+> that connect to the FlexBuilder Profiler via socket (localhost:9999). 
+>  
+> FlexBuilder is only interpreting that data.  
+> `PreloadSwf=C:/Documents and Settings/{USER}/My Documents/Flex Builder 3/.metadata/.plugins/com.adobe.flash.profiler/ProfilerAgent.swf?host=localhost&port=9999`  
+> By changing localhost by any other machine name you can connect to a  
+> remote FlashBuilder Profiler.  
+> On the Remote profiler you need to check the “wait for application” box  
+> and then start the local SWF on the other machine.
+
+Read [Let’s Talk About The Flex Profiler](https://stopcoding.wordpress.com/2008/04/26/lets-talk-about-the-flex-profiler/) where Clement Wong explains how it works.
+
+Basically, if you use the **PreloadSwf** option in `mm.cfg` it allows you to bootstrap any SWF with your own local SWF file.
+
+Yep, any SWF, even online SWF that you don't necessarily own ;).
+
+JP Auclair came up with [FlashPreloadProfiler](http://jpauclair.net/FlashPreloadProfiler/), first a RC1 then a RC2 and later renamed as [The Miner](http://www.sociodox.com/theminer/) (a commercial product).
+
+In another article [AS3 – Hacking PreloadSwf for fun and profit](http://philippe.elsass.me/2010/09/as3-hacking-preloadswf-for-fun-and-profit/), Philippe Elsass (from Flash Develop) explains the basic principle.
+
+You can find the [sources of the first experiment MicroProfiler](http://jpauclair-blog.googlecode.com/svn/trunk/Experiment/Preload/).
+
+And you can also find [the sources of FlashPreloadProfiler on Github](https://github.com/duncanbeevers/FlashPreloadProfiler).
+
+You can follow the evolution it took by reading
+
+  - [One SWF to rule them all : The Almighty PreloadSWF](http://jpauclair.net/2010/02/17/one-swf-to-rule-them-all-the-almighty-preloadswf/)
+  - [Complete Flash Profiler – It’s getting serious!](http://jpauclair.net/2010/12/23/complete-flash-profiler-its-getting-serious/)
+  - [Flash Network Profiler – What are YOU downloading?](http://jpauclair.net/2011/01/25/flashnetworkprofiler/)
+  - [TheMiner aka FlashPreloadProfiler](http://jpauclair.net/flashpreloadprofiler/)
+
+
+> TODO provide the SWF files for FlashPreloadProfiler RC1 and RC2
+
+
+Numerous Flash Debug Console
+----------------------------
+
+You can find numerous (old and new) debug console and other loggers, yeah developer like to develop their own debug tools, here a little list.
+
+
+  - [Monster Debugger](http://demonsterdebugger.com/)  
+    [monsterdebugger](https://code.google.com/archive/p/monsterdebugger/) (google code archive)  
+    [monsterdebugger-client-starling](https://github.com/joshtynjala/monsterdebugger-client-starling) (fork to support starling)
+  - [doomsdayconsole](https://code.google.com/archive/p/doomsdayconsole/) (google code archive)  
+    [DConsole](https://github.com/furusystems/dconsole) (Github project)
+  - and many more
 
 
 Reference
@@ -154,6 +244,7 @@ Some useful links.
 
 See
   - [Understanding ActionScript 3 debugging in Flash](http://www.adobe.com/devnet/flash/articles/flash_as3_debugging.html)
+  - [Adobe Animate Help  / Debugging ActionScript 3.0](https://helpx.adobe.com/animate/using/debugging-actionscript-3-0.html)
   - [Flash Builder 4.7 - Debug your application](http://help.adobe.com/en_US/flashbuilder/using/WS6f97d7caa66ef6eb1e63e3d11b6c4d0d21-7f07.html)
   - [ActionScript Virtual Machine 2 (AVM2) Overview](https://www.adobe.com/content/dam/Adobe/en/devnet/actionscript/articles/avm2overview.pdf) (PDF)
   - [ECMA-262](http://www.ecma-international.org/publications/standards/Ecma-262.htm)
@@ -164,6 +255,12 @@ See
   - [Adobe Flex 4.6 - Log file location](http://help.adobe.com/en_US/flex/using/WSda78ed3a750d6b8f-4867184d1239f9d0558-8000.html)
   - [Adobe Flex 4.6 - Policy file logging](http://help.adobe.com/en_US/flex/using/WS2db454920e96a9e51e63e3d11c0bf69084-7ec4.html)
   - [Debugging Flex applications with mm.cfg and flashlog.txt](http://blog.flexexamples.com/2007/08/26/debugging-flex-applications-with-mmcfg-and-flashlogtxt/)
-  - [AS3 hidden treasure in the mm.cfg file. Revealing and documenting many Flash secrets!](http://jpauclair.net/2010/02/10/mmcfg-treasure/)
   - [ADT package command](http://help.adobe.com/en_US/air/build/WS901d38e593cd1bac1e63e3d128cdca935b-8000.html)
+  - [AIR Debug Launcher (ADL)](http://help.adobe.com/en_US/air/build/WSfffb011ac560372f-6fa6d7e0128cca93d31-8000.html)
+  - [AS3 hidden treasure in the mm.cfg file. Revealing and documenting many Flash secrets!](http://jpauclair.net/2010/02/10/mmcfg-treasure/)
+  - [hardcore debugging on an iPad with AIR](https://plus.google.com/117271975527324598054/posts/VFQ2Y75B6qq)
+  - [Let’s Talk About The Flex Profiler](https://stopcoding.wordpress.com/2008/04/26/lets-talk-about-the-flex-profiler/)
+  - [AS3 – Hacking PreloadSwf for fun and profit](http://philippe.elsass.me/2010/09/as3-hacking-preloadswf-for-fun-and-profit/)
+
+
 
