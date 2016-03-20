@@ -215,12 +215,15 @@ And you can also find [the sources of FlashPreloadProfiler on Github](https://gi
 You can follow the evolution it took by reading
 
   - [One SWF to rule them all : The Almighty PreloadSWF](http://jpauclair.net/2010/02/17/one-swf-to-rule-them-all-the-almighty-preloadswf/)
+  - [The only real Flash Builder Profiler alternative (and it’s free!)](http://jpauclair.net/2010/09/12/flashpreloadprofilerbet/)
   - [Complete Flash Profiler – It’s getting serious!](http://jpauclair.net/2010/12/23/complete-flash-profiler-its-getting-serious/)
   - [Flash Network Profiler – What are YOU downloading?](http://jpauclair.net/2011/01/25/flashnetworkprofiler/)
   - [TheMiner aka FlashPreloadProfiler](http://jpauclair.net/flashpreloadprofiler/)
 
 
 > TODO provide the SWF files for FlashPreloadProfiler RC1 and RC2
+
+Also you can read about [How To Use a Profiler To Get Better Performance](http://jacksondunstan.com/articles/1763) from Jackson Dunstan.
 
 
 Numerous Flash Debug Console
@@ -235,6 +238,59 @@ You can find numerous (old and new) debug console and other loggers, yeah develo
   - [doomsdayconsole](https://code.google.com/archive/p/doomsdayconsole/) (google code archive)  
     [DConsole](https://github.com/furusystems/dconsole) (Github project)
   - and many more
+
+
+Flash Builder Profiler
+----------------------
+
+If you are using Flash Builder 4.6 or 4.7 you have access to the [Flash Builder Profiler](http://help.adobe.com/en_US/flashbuilder/using/WS6f97d7caa66ef6eb1e63e3d11b6c4d0d21-7e46.html).
+
+This is one of the best tool I know to debug live any SWF or AIR app.
+
+See for example [a video demo'ing the memory profiling](https://www.youtube.com/watch?v=pTYwtEnD7eI) (Youtube).
+
+But it's much more than that, you can take sample of the memory, compare 2 memory samples, explore for loitering objects, and basically inspect the whole stack.
+
+Even if there are alternatives, if you are already using Flash Builder, it's in general a good idea to run from time to time the profiling to watch out for the memory consumption (especially for mobile app).
+
+flash.sampler
+-------------
+
+From the [documentation of the flash.sampler package](http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/sampler/package-detail.html)
+
+> The flash.sampler package contains methods and classes for tracking procedure  
+> calls so that you can profile memory usage and optimize applications.  
+> This package is used by the profiling agent distributed with Adobe Flash Builder,  
+> and is provided for your use for customizing the profiling agent or building your  
+> own memory tests. After you know where an application uses the most memory, you can  
+> focus your optimization effort and speed up the application's performance.  
+> The classes and methods in this package require the Flash Player debugger version 9.0.115.0 or later.
+
+One of the greatest and easiest function to use from this package is [getSize()](http://help.adobe.com/en_US/FlashPlatform/reference/actionscript/3/flash/sampler/package.html#getSize())
+
+> Returns the size in memory of a specified object when used with the Flash Player 9.0.115.0  
+> or later debugger version. If used with a Flash Player that is not the debugger version,  
+> this method returns `0`.
+
+And this is extremely useful to know how much size in memory use an instance of a `Class`.
+
+Follow the two blog posts by Jackson Dunstan
+  - [How Big Is That Class?](http://jacksondunstan.com/articles/2586)
+  - [When getSize() Lies](http://jacksondunstan.com/articles/2590)
+
+You can use `getSize()` for many other things like optimizing your data packets with the ActionScript Message Format (AMF).
+
+
+Adobe Scout
+-----------
+
+TODO
+
+GDB
+---
+
+TODO
+
 
 
 Reference
@@ -261,6 +317,9 @@ See
   - [hardcore debugging on an iPad with AIR](https://plus.google.com/117271975527324598054/posts/VFQ2Y75B6qq)
   - [Let’s Talk About The Flex Profiler](https://stopcoding.wordpress.com/2008/04/26/lets-talk-about-the-flex-profiler/)
   - [AS3 – Hacking PreloadSwf for fun and profit](http://philippe.elsass.me/2010/09/as3-hacking-preloadswf-for-fun-and-profit/)
+  - [How To Use a Profiler To Get Better Performance](http://jacksondunstan.com/articles/1763)
+  - [Flash Builder 4.7 - Using the Flash Builder profiler](http://help.adobe.com/en_US/flashbuilder/using/WS6f97d7caa66ef6eb1e63e3d11b6c4d0d21-7e46.html)
+  - [Using the profiling tools in Flash Builder to improve the performance of Flash Professional projects](http://www.adobe.com/devnet/flash-builder/articles/flash-builder-profiling-tools.html)
 
 
 
