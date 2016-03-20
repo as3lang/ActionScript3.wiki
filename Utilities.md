@@ -57,6 +57,51 @@ usage
 trace( getStackTraceAt() );
 ```
 
+Trace Display List
+------------------
+
+```actionscript
+function traceDisplayList( container:DisplayObjectContainer, indent:String = "", options:Array = null ):void
+{
+    var child:DisplayObject;
+    var i:uint;
+    var l:Number = container.numChildren;
+    var str:String;
+    
+    for( i=0; i < l; i++) 
+    { 
+        child = container.getChildAt( i );
+        str = indent + "[" + i + "]: " + child.name + " = " + child;
+        
+        if( options )
+        {
+            var j:uint;
+            var al:Number = options.length;
+            var m:String;
+            for( j=0; j<al; j++ )
+            {
+                m = options[j];
+                if( m in child )
+                {
+                    str += ", " + m + ": " + child[m];
+                }
+            }
+        }
+        
+        trace( str );  
+        
+        if( child && (child is DisplayObjectContainer) ) 
+        { 
+            traceDisplayList( DisplayObjectContainer(child), indent + "    ", options );
+        } 
+    }
+}
+```
+
+usage
+```actionscript
+traceDisplayList( displayObj );
+```
 
 Reference
 ---------
