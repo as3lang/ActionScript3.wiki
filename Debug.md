@@ -313,7 +313,7 @@ Here an example on how to use it
      Trace.setLevel( Trace.OFF, Trace.LISTENER );
 ```
 
-Read the [Undocumented] wiki pages for more documentation.
+Read the [Undocumented](Undocumented) wiki pages for more documentation.
 
 
 Adobe Scout
