@@ -8,6 +8,8 @@ MovieClip.addFrameScript
 
 TODO
 
+TODO: connect with compiler option `-frames.frame [label] [classname] […]`
+
 
 Goto
 ----
@@ -128,6 +130,8 @@ Some others are undocumented or poorly documented.
 
 ex: `[Mixin]`, `[Frame]`, `[Inline]`
 
+Also a whole chapter can be written about using custom metadata and reuse them trough code reflection with `describeType()`, see for ex [BinaryData](https://github.com/Corsaair/redtamarin/blob/master/src/as3/shell/BinaryData.as) in Redtamarin.
+
 etc.
 
 see
@@ -137,5 +141,6 @@ see
   - [Introducing ASC 2.0](http://www.bytearray.org/?p=4789)
   - [Using the New Inline Metadata in ASC2](http://renaun.com/blog/2012/09/using-the-new-inline-metadata-in-asc2/)
   - [ActionScript Compiler 2.0 Backward Compatibility](https://helpx.adobe.com/flash-builder/actionscript-compiler-backward-compatibility.html)
+  - [Annotating ActionScript Classes with Custom Metadata](http://coenraets.org/blog/2007/10/annotating-actionscript-classes-with-custom-metadata-simple-orm-framework-for-air/)
 
 
