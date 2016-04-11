@@ -3,6 +3,11 @@ Undocumented
 
 Some part of ActionScript 3 are not documented or poorly documented or almost unknown.
 
+MovieClip.addFrameScript
+------------------------
+
+TODO
+
 
 Goto
 ----
@@ -105,5 +110,32 @@ If you want to define your own function listener use this function signature
 ```actionscript
 function traceListener( file_name:String, linenum:int, method_name:String, method_args:String):void;
 ```
+
+avm2.intrinsics.memory
+----------------------
+
+TODO
+
+
+Metadata
+--------
+
+More related to the compilers and specifically Flex but can be useful to know for pure AS3 development.
+
+Some metadata tags are documented (were undocumented before like `[SWF]`) but not very well known or used (eg. `[Deprecated]`, `[Alternative]`, etc.).
+
+Some others are undocumented or poorly documented.
+
+ex: `[Mixin]`, `[Frame]`, `[Inline]`
+
+etc.
+
+see
+  - [Adobe Flex 4.6 - Metadata tags](http://help.adobe.com/en_US/flex/using/WS2db454920e96a9e51e63e3d11c0bf680e1-7ffe.html)
+  - [Modular Applications (part 2)](http://blogs.adobe.com/rgonzalez/2006/06/modular_applications_part_2.html)
+  - [old maashaack wiki](http://maashaack.googlecode.com/svn/wiki/Metadata.wiki)
+  - [Introducing ASC 2.0](http://www.bytearray.org/?p=4789)
+  - [Using the New Inline Metadata in ASC2](http://renaun.com/blog/2012/09/using-the-new-inline-metadata-in-asc2/)
+  - [ActionScript Compiler 2.0 Backward Compatibility](https://helpx.adobe.com/flash-builder/actionscript-compiler-backward-compatibility.html)
 
 
