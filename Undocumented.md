@@ -189,4 +189,5 @@ see
   - [ActionScript Compiler 2.0 Backward Compatibility](https://helpx.adobe.com/flash-builder/actionscript-compiler-backward-compatibility.html)
   - [Annotating ActionScript Classes with Custom Metadata](http://coenraets.org/blog/2007/10/annotating-actionscript-classes-with-custom-metadata-simple-orm-framework-for-air/)
   - [FCNG - Flex et tous les metadata meme les undocumented](https://groups.google.com/forum/#!topic/fcng/mIX3wNOfq9g) (me posting in 2007 :p)
+  - [Simple preloader for AS3 Flash Builder projects](http://pixelpaton.com/?p=4642)
 
