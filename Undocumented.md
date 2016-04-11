@@ -51,7 +51,9 @@ package filename_fla
 }
 ```
 
-see [Mommy, where do framescripts come from?](http://www.scriptocalypse.com/?p=101)
+see
+  - [Mommy, where do framescripts come from?](http://www.scriptocalypse.com/?p=101)
+  - [AS3: MovieClip.addFrameScript](http://troyworks.com/blog/2007/09/22/as3-movieclipaddframescript/)
 
 
 
