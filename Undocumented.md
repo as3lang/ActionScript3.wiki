@@ -11,6 +11,50 @@ TODO
 TODO: connect with compiler option `-frames.frame [label] [classname] […]`
 
 
+When publishing a SWF from Flash CS/CC `trace(this)` gives `[object MainTimeline]`
+
+in short
+```actionscript3
+
+package filename_fla
+{
+
+    import flash.display.MovieClip;
+
+    public dynamic class MainTimeline extends MovieClip
+    {
+
+        public function MainTimeline()
+        {
+            addFrameScript( 0, frame1,
+                            1, frame2,
+                            2, frame3 );
+        }
+
+        internal function frame1():void
+        {
+            // code
+        }
+
+        internal function frame2():void
+        {
+            // code
+        }
+
+        internal function frame3():void
+        {
+            // code
+        }
+
+    }
+
+}
+```
+
+see [Mommy, where do framescripts come from?](http://www.scriptocalypse.com/?p=101)
+
+
+
 Goto
 ----
 
@@ -143,5 +187,4 @@ see
   - [ActionScript Compiler 2.0 Backward Compatibility](https://helpx.adobe.com/flash-builder/actionscript-compiler-backward-compatibility.html)
   - [Annotating ActionScript Classes with Custom Metadata](http://coenraets.org/blog/2007/10/annotating-actionscript-classes-with-custom-metadata-simple-orm-framework-for-air/)
   - [FCNG - Flex et tous les metadata meme les undocumented](https://groups.google.com/forum/#!topic/fcng/mIX3wNOfq9g) (me posting in 2007 :p)
-
 
