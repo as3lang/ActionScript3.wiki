@@ -137,7 +137,7 @@ Follow those steps
      add a `mm.cfg` file with  
      `TraceOutputFileEnable=1`
   3. Compile a debug target with ADT  
-     eg. `$ adt -target air myApp.air myApp.xml myApp.swf`  
+     eg. `$ adt -target air myApp.air myApp.xml myApp.swf mm.cfg`  
      other targets can be  
      `apk-debug`, `ipa-debug`, `ipa-debug-interpreter`, `ipa-debug-interpreter-simulator`
   4. or run the AIR app with ADL  
@@ -147,6 +147,9 @@ Follow those steps
 Once the AIR app is running you will find a `flashlog.txt` file generated at root of the app.
 
 If the AIR app is a mobile app running on a device you will need to access the device file system to read `flashlog.txt`, to do that you can use a tool like [Macroplant iExplorer](https://www.macroplant.com/iexplorer/) or [Android File Transfer](https://www.android.com/filetransfer/).
+
+It is [documented by Adobe here](http://blogs.adobe.com/rajorshi/2012/03/23/obtaining-trace-output-logs-on-device-for-air-on-ios/).
+
 
 ### Advanced Usage
 
@@ -364,12 +367,12 @@ See
   - [AIR Debug Launcher (ADL)](http://help.adobe.com/en_US/air/build/WSfffb011ac560372f-6fa6d7e0128cca93d31-8000.html)
   - [AS3 hidden treasure in the mm.cfg file. Revealing and documenting many Flash secrets!](http://jpauclair.net/2010/02/10/mmcfg-treasure/)
   - [hardcore debugging on an iPad with AIR](https://plus.google.com/117271975527324598054/posts/VFQ2Y75B6qq)
+  - [Obtaining Trace output logs on device for AIR on iOS](http://blogs.adobe.com/rajorshi/2012/03/23/obtaining-trace-output-logs-on-device-for-air-on-ios/)
   - [Let’s Talk About The Flex Profiler](https://stopcoding.wordpress.com/2008/04/26/lets-talk-about-the-flex-profiler/)
   - [AS3 – Hacking PreloadSwf for fun and profit](http://philippe.elsass.me/2010/09/as3-hacking-preloadswf-for-fun-and-profit/)
   - [How To Use a Profiler To Get Better Performance](http://jacksondunstan.com/articles/1763)
   - [Flash Builder 4.7 - Using the Flash Builder profiler](http://help.adobe.com/en_US/flashbuilder/using/WS6f97d7caa66ef6eb1e63e3d11b6c4d0d21-7e46.html)
   - [Using the profiling tools in Flash Builder to improve the performance of Flash Professional projects](http://www.adobe.com/devnet/flash-builder/articles/flash-builder-profiling-tools.html)
   - [documentation of flash.trace.Trace](https://forums.adobe.com/thread/298647?tstart=0)
-
 
 
