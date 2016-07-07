@@ -10,6 +10,16 @@ TODO
 
 TODO: connect with compiler option `-frames.frame [label] [classname] […]`
 
+> **frames.frame=label,class_name[,...]**  
+>  
+> Specifies a SWF file frame label with a sequence of class names that are linked onto the frame; for example:
+>  
+> ```
+> -frame=MyLabel,Class1,Class2
+> ```
+> This option lets you add asset factories that stream in after the application that then publish their interfaces with the ModuleManager class. The advantage to doing this is that the application starts faster than it would have if the assets had been included in the code, but does not require moving the assets to an external SWF file.
+> 
+> This is an advanced option.
 
 When publishing a SWF from Flash CS/CC `trace(this)` gives `[object MainTimeline]`
 
@@ -54,6 +64,7 @@ package filename_fla
 see
   - [Mommy, where do framescripts come from?](http://www.scriptocalypse.com/?p=101)
   - [AS3: MovieClip.addFrameScript](http://troyworks.com/blog/2007/09/22/as3-movieclipaddframescript/)
+  - [Adobe Flex 4.6 - About the application compiler options](http://help.adobe.com/en_US/flex/using/WS2db454920e96a9e51e63e3d11c0bf69084-7a92.html)
 
 
 
@@ -190,4 +201,3 @@ see
   - [Annotating ActionScript Classes with Custom Metadata](http://coenraets.org/blog/2007/10/annotating-actionscript-classes-with-custom-metadata-simple-orm-framework-for-air/)
   - [FCNG - Flex et tous les metadata meme les undocumented](https://groups.google.com/forum/#!topic/fcng/mIX3wNOfq9g) (me posting in 2007 :p)
   - [Simple preloader for AS3 Flash Builder projects](http://pixelpaton.com/?p=4642)
-
