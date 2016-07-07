@@ -61,6 +61,17 @@ package filename_fla
 }
 ```
 
+The equivalent could be done with the compiler options
+```
+$ mxmlc -frame=0,Frame1Class -frame=1,Frame2Class -frame=2,Frame3Class
+```
+
+It allows you to compile all your code over multiple frames instead of just one frame.
+
+For example, you could have classes for audio assets, font assets, etc. spread over multiple frame (by their index, `-frame=MyLabel` is misleading you can also do `-frame=index`) and at the last frame use the `Main` class that starts the application.
+
+
+
 see
   - [Mommy, where do framescripts come from?](http://www.scriptocalypse.com/?p=101)
   - [AS3: MovieClip.addFrameScript](http://troyworks.com/blog/2007/09/22/as3-movieclipaddframescript/)
